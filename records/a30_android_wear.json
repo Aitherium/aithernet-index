@@ -31,9 +31,8 @@
     },
     "evidence": {
       "by": "shadowbroker",
-      "at": "2026-12-04",
-      "domain_age_days": 371,
-      "ct_first_seen": "2025-11-28",
+      "at": "2026-12-05",
+      "domain_age_days": 372,
       "sanctions_hits": 0,
       "threat_level": "LOW"
     }
