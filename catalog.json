@@ -28,7 +28,7 @@
    "ps_cmd": "irm a30.run/awdk | iex",
    "script": "https://goodbyewindows.sh/awdk.ps1",
    "sh_cmd": "pip install awdk && adk onboard --quick",
-   "site": "https://goodbyewindows.sh/#prospector",
+   "site": "https://goodbyewindows.sh/?skip=1#prospector",
    "slug": "awdk",
    "source": "https://github.com/Aitherium/awdk",
    "tags": [
@@ -54,7 +54,7 @@
    "ps_cmd": "irm a30.run/debloat | iex",
    "script": "https://goodbyewindows.sh/debloat.ps1",
    "sh_cmd": "# Windows PowerShell 5.1 / 7: irm a30.run/debloat | iex",
-   "site": "https://goodbyewindows.sh/#debloat",
+   "site": "https://goodbyewindows.sh/?skip=1#debloat",
    "slug": "debloat",
    "source": "https://goodbyewindows.sh/debloat.ps1",
    "tags": [
@@ -81,7 +81,7 @@
    "ps_cmd": "irm a30.run/goodbye | iex",
    "script": "https://raw.githubusercontent.com/Aitherium/windowsgoodbye/main/WindowsGoodbye.ps1",
    "sh_cmd": "curl -fsSL https://github.com/Aitherium/awnix/releases/latest",
-   "site": "https://goodbyewindows.sh",
+   "site": "https://goodbyewindows.sh/?skip=1",
    "slug": "goodbye",
    "source": "https://github.com/Aitherium/windowsgoodbye",
    "tags": [
@@ -109,7 +109,7 @@
    "ps_cmd": "irm a30.run/prospect | iex",
    "script": "https://goodbyewindows.sh/prospect.ps1",
    "sh_cmd": "pip install git+https://github.com/Aitherium/awstorage.git && awstorage prospect ~ --top 20 --out disk-report.md",
-   "site": "https://goodbyewindows.sh/#prospector",
+   "site": "https://goodbyewindows.sh/?skip=1#prospector",
    "slug": "prospect",
    "source": "https://github.com/Aitherium/awstorage",
    "tags": [
