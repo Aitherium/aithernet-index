@@ -524,34 +524,62 @@ def _render_catalog_page(cat: dict, sha: str) -> str:
     for item in entries:
         iid = str(item.get("id") or "")
         kind = str(item.get("kind") or "")
+        tier = str(item.get("tier") or "")
+        install_kind = str(item.get("install_kind") or "")
+        is_sovereign_core = (install_kind == "sovereign_core" or tier == "sovereign-core")
         title = str(item.get("title") or iid)
         what = str(item.get("what") or "")
-        price = str(item.get("price") or "free")
+        price = str(item.get("price") or ("AitherOS Core Platform" if is_sovereign_core else "free"))
         slug = str(item.get("slug") or "")
         a30_url = str(item.get("a30_url") or f"https://a30.run/{slug}")
         a30_sh_url = str(item.get("a30_sh_url") or f"https://a30.sh/{slug}")
-        ps_cmd = str(item.get("ps_cmd") or f"irm a30.run/{slug} | iex")
-        sh_oneliner = str(item.get("sh_oneliner") or f"curl -fsSL a30.sh/{slug} | sh")
         src = str(item.get("source") or item.get("site") or "")
         tags = [str(t) for t in (item.get("tags") or [])]
-        hay = " ".join([iid, slug, kind, title, what, price] + tags).lower()
+        hay = " ".join([iid, slug, kind, tier, title, what, price] + tags).lower()
         tag_html = "".join(f'<span class="tag">{e(t)}</span>' for t in tags[:5])
-        src_link = f'<a href="{e(src, quote=True)}" rel="noopener">source</a>' if src.startswith("https://") else ""
-        sh_row = (
-            f'<div class="cmd"><span class="clbl">sh</span><code>{e(sh_oneliner)}</code>'
-            f'<button type="button" class="cp" data-copy="{e(sh_oneliner, quote=True)}">copy</button></div>'
-        )
+
+        if is_sovereign_core:
+            cta_url = str(item.get("cta_url") or item.get("site") or "https://aitherium.com/")
+            partners_url = str(item.get("partners_url") or "https://developer.aitherium.com/partners")
+            top_right = '<span class="a30 core-lbl">AitherOS Sovereign Core</span>'
+            badge_html = (
+                f'<span class="badge k-sovereign-core">sovereign-core</span>'
+                f'<span class="price price-core">{e(price)}</span>'
+            )
+            action_html = (
+                '<div class="cta">'
+                '<span class="cta-note">Ships with AitherOS Sovereign Core &amp; Enterprise Appliance</span>'
+                '<div class="cta-links">'
+                f'<a class="cta-btn" href="{e(cta_url, quote=True)}" rel="noopener">Explore AitherOS &rarr;</a>'
+                f'<a class="cta-sec" href="{e(partners_url, quote=True)}" rel="noopener">Appliance &amp; Partners</a>'
+                '</div></div>'
+            )
+            src_link = f'<a href="{e(cta_url, quote=True)}" rel="noopener">platform</a>'
+        else:
+            ps_cmd = str(item.get("ps_cmd") or f"irm a30.run/{slug} | iex")
+            sh_oneliner = str(item.get("sh_oneliner") or f"curl -fsSL a30.sh/{slug} | sh")
+            top_right = (
+                f'<span class="a30"><a href="{e(a30_url, quote=True)}">a30.run/{e(slug)}</a> &middot; '
+                f'<a href="{e(a30_sh_url, quote=True)}">a30.sh/{e(slug)}</a></span>'
+            )
+            badge_html = (
+                f'<span class="badge k-{e(kind)}">{e(kind)}</span>'
+                f'<span class="price">{e(price)}</span>'
+            )
+            action_html = (
+                f'<div class="cmd"><span class="clbl">ps1</span><code>{e(ps_cmd)}</code>'
+                f'<button type="button" class="cp" data-copy="{e(ps_cmd, quote=True)}">copy</button></div>'
+                f'<div class="cmd"><span class="clbl">sh</span><code>{e(sh_oneliner)}</code>'
+                f'<button type="button" class="cp" data-copy="{e(sh_oneliner, quote=True)}">copy</button></div>'
+            )
+            src_link = f'<a href="{e(src, quote=True)}" rel="noopener">source</a>' if src.startswith("https://") else ""
+
         cards.append(
-            f'<article class="card" id="{e(iid, quote=True)}" data-kind="{e(kind)}" data-hay="{e(hay, quote=True)}">'
-            f'<div class="top"><span class="badge k-{e(kind)}">{e(kind)}</span>'
-            f'<span class="price">{e(price)}</span>'
-            f'<span class="a30"><a href="{e(a30_url, quote=True)}">a30.run/{e(slug)}</a> &middot; '
-            f'<a href="{e(a30_sh_url, quote=True)}">a30.sh/{e(slug)}</a></span></div>'
+            f'<article class="card{" card-core" if is_sovereign_core else ""}" id="{e(iid, quote=True)}" data-kind="{e(kind)}" data-tier="{e(tier or "standard")}" data-hay="{e(hay, quote=True)}">'
+            f'<div class="top">{badge_html}{top_right}</div>'
             f'<h3>{e(title)}</h3>'
             f'<p class="what">{e(what)}</p>'
-            f'<div class="cmd"><span class="clbl">ps1</span><code>{e(ps_cmd)}</code>'
-            f'<button type="button" class="cp" data-copy="{e(ps_cmd, quote=True)}">copy</button></div>'
-            f'{sh_row}'
+            f'{action_html}'
             f'<div class="foot"><div>{tag_html}</div><div>{src_link}</div></div>'
             f'</article>'
         )
@@ -584,7 +612,18 @@ h1{{margin:0 0 6px;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em}}
 .top{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}}
 .badge{{font:600 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:6px;background:var(--surface2);border:1px solid var(--line)}}
 .k-launcher{{color:var(--warm)}} .k-shop{{color:#f59e0b}} .k-agent{{color:var(--acc2)}} .k-service{{color:var(--acc)}}
+.k-sovereign-core{{color:#c084fc;border-color:rgba(192,132,252,.45);background:rgba(192,132,252,.10)}}
 .price{{font:12px ui-monospace,monospace;color:var(--mute)}}
+.price-core{{color:#c084fc;font-weight:600}}
+.core-lbl{{color:#c084fc}}
+.card-core{{border-color:rgba(192,132,252,.30)}}
+.cta{{display:flex;flex-direction:column;gap:6px;background:var(--surface2);border:1px solid rgba(192,132,252,.30);border-radius:8px;padding:8px 10px}}
+.cta-note{{font-size:12px;color:var(--mute)}}
+.cta-links{{display:flex;flex-wrap:wrap;gap:8px;align-items:center}}
+.cta-btn{{display:inline-block;padding:4px 10px;border-radius:6px;background:var(--acc);color:#fff;text-decoration:none;font:600 12px inherit}}
+.cta-btn:hover{{opacity:.9}}
+.cta-sec{{display:inline-block;padding:4px 10px;border-radius:6px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font:12px inherit}}
+.cta-sec:hover{{border-color:var(--acc)}}
 .a30{{margin-left:auto;font:12px ui-monospace,monospace;color:var(--mute)}}
 .a30 a{{color:var(--acc2);text-decoration:none}}
 .a30 a:hover{{text-decoration:underline}}
