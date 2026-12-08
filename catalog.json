@@ -9,7 +9,7 @@
   "pack": 66,
   "service": 16,
   "shop": 22,
-  "skill": 106,
+  "skill": 105,
   "stack": 30,
   "tool": 72
  },
@@ -7551,31 +7551,6 @@
    "what": "Run a model no single box can hold, across every tier you own."
   },
   {
-   "a30_sh_url": "https://a30.sh/skill/pooling-deepseek-v4-flash",
-   "a30_url": "https://a30.run/skill/pooling-deepseek-v4-flash",
-   "aliases": [],
-   "category": "awskill",
-   "id": "skill:pooling-deepseek-v4-flash",
-   "index_url": "https://index.aitherium.com/catalog/#skill:pooling-deepseek-v4-flash",
-   "install_arg": "pooling-deepseek-v4-flash",
-   "install_kind": "adk_skill",
-   "kind": "skill",
-   "price": "free",
-   "ps_cmd": "irm a30.run/skill/pooling-deepseek-v4-flash | iex",
-   "sh_cmd": "adk skills install pooling-deepseek-v4-flash",
-   "sh_oneliner": "curl -fsSL a30.sh/skill/pooling-deepseek-v4-flash | sh",
-   "site": "https://index.aitherium.com/catalog/#skill:pooling-deepseek-v4-flash",
-   "slug": "skill/pooling-deepseek-v4-flash",
-   "source": "https://github.com/Aitherium/awskills/blob/main/skills/pooling-deepseek-v4-flash.md",
-   "tags": [
-    "skill",
-    "awskill",
-    "free"
-   ],
-   "title": "pooling-deepseek-v4-flash",
-   "what": "Run a 284B MoE on small consumer boxes."
-  },
-  {
    "a30_sh_url": "https://a30.sh/skill/prove-it-live",
    "a30_url": "https://a30.run/skill/prove-it-live",
    "aliases": [],
@@ -9042,5 +9017,5 @@
  "generated_by": "gen_a30_catalog",
  "index_url": "https://index.aitherium.com/catalog/",
  "schema": 1,
- "total": 338
+ "total": 337
 }
