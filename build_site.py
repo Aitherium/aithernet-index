@@ -529,23 +529,24 @@ def _render_catalog_page(cat: dict, sha: str) -> str:
         price = str(item.get("price") or "free")
         slug = str(item.get("slug") or "")
         a30_url = str(item.get("a30_url") or f"https://a30.run/{slug}")
+        a30_sh_url = str(item.get("a30_sh_url") or f"https://a30.sh/{slug}")
         ps_cmd = str(item.get("ps_cmd") or f"irm a30.run/{slug} | iex")
-        sh_cmd = str(item.get("sh_cmd") or "")
+        sh_oneliner = str(item.get("sh_oneliner") or f"curl -fsSL a30.sh/{slug} | sh")
         src = str(item.get("source") or item.get("site") or "")
         tags = [str(t) for t in (item.get("tags") or [])]
         hay = " ".join([iid, slug, kind, title, what, price] + tags).lower()
         tag_html = "".join(f'<span class="tag">{e(t)}</span>' for t in tags[:5])
         src_link = f'<a href="{e(src, quote=True)}" rel="noopener">source</a>' if src.startswith("https://") else ""
         sh_row = (
-            f'<div class="cmd"><span class="clbl">sh</span><code>{e(sh_cmd)}</code>'
-            f'<button type="button" class="cp" data-copy="{e(sh_cmd, quote=True)}">copy</button></div>'
-            if sh_cmd else ""
+            f'<div class="cmd"><span class="clbl">sh</span><code>{e(sh_oneliner)}</code>'
+            f'<button type="button" class="cp" data-copy="{e(sh_oneliner, quote=True)}">copy</button></div>'
         )
         cards.append(
             f'<article class="card" id="{e(iid, quote=True)}" data-kind="{e(kind)}" data-hay="{e(hay, quote=True)}">'
             f'<div class="top"><span class="badge k-{e(kind)}">{e(kind)}</span>'
             f'<span class="price">{e(price)}</span>'
-            f'<a class="a30" href="{e(a30_url, quote=True)}">a30.run/{e(slug)}</a></div>'
+            f'<span class="a30"><a href="{e(a30_url, quote=True)}">a30.run/{e(slug)}</a> &middot; '
+            f'<a href="{e(a30_sh_url, quote=True)}">a30.sh/{e(slug)}</a></span></div>'
             f'<h3>{e(title)}</h3>'
             f'<p class="what">{e(what)}</p>'
             f'<div class="cmd"><span class="clbl">ps1</span><code>{e(ps_cmd)}</code>'
@@ -584,8 +585,9 @@ h1{{margin:0 0 6px;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em}}
 .badge{{font:600 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:6px;background:var(--surface2);border:1px solid var(--line)}}
 .k-launcher{{color:var(--warm)}} .k-shop{{color:#f59e0b}} .k-agent{{color:var(--acc2)}} .k-service{{color:var(--acc)}}
 .price{{font:12px ui-monospace,monospace;color:var(--mute)}}
-.a30{{margin-left:auto;font:12px ui-monospace,monospace;color:var(--acc2);text-decoration:none}}
-.a30:hover{{text-decoration:underline}}
+.a30{{margin-left:auto;font:12px ui-monospace,monospace;color:var(--mute)}}
+.a30 a{{color:var(--acc2);text-decoration:none}}
+.a30 a:hover{{text-decoration:underline}}
 h3{{margin:0;font-size:16px;line-height:1.3}}
 .what{{margin:0;color:var(--mute);font-size:13.5px;flex:1}}
 .cmd{{display:flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:6px 8px}}
@@ -599,7 +601,7 @@ h3{{margin:0;font-size:16px;line-height:1.3}}
 </style></head><body><main>
 {_NAV}
 <h1>AitherNet Catalog</h1>
-<p class="sub">Every public Aitherium launcher, shop item, service, agent, pack, brick/tool, and skill — auto-generated with live <code>a30.run/&lt;slug&gt;</code> one-liners. Machine-readable JSON: <a href="/catalog.json">/catalog.json</a> &middot; <a href="https://a30.run/catalog.json">a30.run/catalog.json</a>. Built from <code>{e(sha[:12])}</code>.</p>
+<p class="sub">Every public Aitherium launcher, shop item, service, agent, pack, brick/tool, and skill — auto-generated with live <code>a30.run/&lt;slug&gt;</code> (PowerShell) and <code>a30.sh/&lt;slug&gt;</code> (Linux/macOS POSIX sh) one-liners. Machine-readable JSON: <a href="/catalog.json">/catalog.json</a> &middot; <a href="https://a30.run/catalog.json">a30.run/catalog.json</a> &middot; <a href="https://a30.sh/catalog.json">a30.sh/catalog.json</a>. Built from <code>{e(sha[:12])}</code>.</p>
 <div class="bar">
   <input id="q" type="search" placeholder="Filter by name, slug, skill, pack, agent, service, or shop item... (press /)" autocomplete="off">
   <span class="meta" id="shown">{len(entries)} of {len(entries)} shown</span>
