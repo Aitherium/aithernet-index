@@ -131,7 +131,8 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px} dt{color:var
 dd{margin:0;overflow-wrap:anywhere} nav a{margin-right:14px;display:inline-block}
 </style>"""
 
-_NAV = ('<nav><a href="/">Index</a><a href="/claim/">List or claim your business</a>'
+_NAV = ('<nav><a href="/">Index</a><a href="/catalog/"><b>Catalog (a30.run)</b></a>'
+        '<a href="/claim/">List or claim your business</a>'
         '<a href="/llms.txt">llms.txt</a><a href="/index.json">index.json</a>'
         f'<a href="{REPO}">Source</a></nav>')
 
@@ -287,6 +288,9 @@ def _llms(records: list, sha: str, health: "dict | None" = None) -> str:
         f"Built from commit {sha[:12]} of {REPO}.",
         "",
         "## Read it",
+        f"- [Service / Agent / Tool / Pack / Skill / Shop Catalog]({BASE}/catalog/) "
+        f"([JSON]({BASE}/catalog.json)): every public Aitherium service, agent, pack, "
+        "brick/tool, skill, and shop item with auto-generated `https://a30.run/<slug>` one-liners.",
         f"- [Every record as JSON]({BASE}/index.json): each record, its trust tier, its "
         "re-check status and the source commit.",
         f"- Resolve a keyword: GET {BASE}/n/<name>.aither.json (404 means not in the index; "
@@ -333,7 +337,7 @@ Sitemap: {base}/sitemap.xml
 
 
 def _sitemap(records: list) -> str:
-    urls = [f"{BASE}/", f"{BASE}/claim/"] + [f"{BASE}/e/{_slug(r)}/" for r in records]
+    urls = [f"{BASE}/", f"{BASE}/catalog/", f"{BASE}/claim/"] + [f"{BASE}/e/{_slug(r)}/" for r in records]
     body = "".join(f"<url><loc>{html.escape(u)}</loc></url>" for u in sorted(set(urls)))
     return ('<?xml version="1.0" encoding="UTF-8"?>'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>\n")
@@ -420,8 +424,10 @@ td,th{{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-
 a{{color:var(--acc)}} code{{font-size:13px}} .m{{color:var(--mute);font-size:13px}}
 .tag{{border:1px solid var(--line);border-radius:9px;font-size:12px;margin-right:4px;padding:0 6px}}
 </style></head><body>
-<nav style="margin-bottom:12px"><a href="/claim/">List or claim your business</a> &middot;
+<nav style="margin-bottom:12px"><a href="/catalog/"><b>Service / Agent / Tool / Skill / Shop Catalog (a30.run)</b></a> &middot;
+<a href="/claim/">List or claim your business</a> &middot;
 <a href="/llms.txt">llms.txt</a> &middot; <a href="/index.json">index.json</a> &middot;
+<a href="/catalog.json">catalog.json</a> &middot;
 <a href="https://github.com/Aitherium/aithernet-index">source</a></nav>
 <h1>AitherNet Index</h1>
 <p>A hand-curated map of the internet, kept in git. Every entry records who checked it
@@ -492,6 +498,174 @@ def _write_go(out: Path, idx: "netindex.Index") -> None:
             encoding="utf-8")
 
 
+def _render_catalog_page(cat: dict, sha: str) -> str:
+    e = html.escape
+    entries = list(cat.get("entries") or [])
+    counts = cat.get("counts") or {}
+    kind_labels = [
+        ("all", f"All ({len(entries)})"),
+        ("launcher", f"Launchers ({counts.get('launcher', 0)})"),
+        ("shop", f"Shop ({counts.get('shop', 0)})"),
+        ("service", f"Services ({counts.get('service', 0)})"),
+        ("agent", f"Agents ({counts.get('agent', 0)})"),
+        ("pack", f"Packs ({counts.get('pack', 0)})"),
+        ("tool", f"Tools / Bricks ({counts.get('tool', 0)})"),
+        ("skill", f"Skills ({counts.get('skill', 0)})"),
+        ("stack", f"Stacks ({counts.get('stack', 0)})"),
+        ("app", f"Apps ({counts.get('app', 0)})"),
+        ("integration", f"Integrations ({counts.get('integration', 0)})"),
+    ]
+    pills = "".join(
+        f'<button type="button" class="pill{" on" if k == "all" else ""}" data-kind="{e(k)}">{e(lbl)}</button>'
+        for k, lbl in kind_labels
+        if k == "all" or counts.get(k, 0) > 0
+    )
+    cards = []
+    for item in entries:
+        iid = str(item.get("id") or "")
+        kind = str(item.get("kind") or "")
+        title = str(item.get("title") or iid)
+        what = str(item.get("what") or "")
+        price = str(item.get("price") or "free")
+        slug = str(item.get("slug") or "")
+        a30_url = str(item.get("a30_url") or f"https://a30.run/{slug}")
+        ps_cmd = str(item.get("ps_cmd") or f"irm a30.run/{slug} | iex")
+        sh_cmd = str(item.get("sh_cmd") or "")
+        src = str(item.get("source") or item.get("site") or "")
+        tags = [str(t) for t in (item.get("tags") or [])]
+        hay = " ".join([iid, slug, kind, title, what, price] + tags).lower()
+        tag_html = "".join(f'<span class="tag">{e(t)}</span>' for t in tags[:5])
+        src_link = f'<a href="{e(src, quote=True)}" rel="noopener">source</a>' if src.startswith("https://") else ""
+        sh_row = (
+            f'<div class="cmd"><span class="clbl">sh</span><code>{e(sh_cmd)}</code>'
+            f'<button type="button" class="cp" data-copy="{e(sh_cmd, quote=True)}">copy</button></div>'
+            if sh_cmd else ""
+        )
+        cards.append(
+            f'<article class="card" id="{e(iid, quote=True)}" data-kind="{e(kind)}" data-hay="{e(hay, quote=True)}">'
+            f'<div class="top"><span class="badge k-{e(kind)}">{e(kind)}</span>'
+            f'<span class="price">{e(price)}</span>'
+            f'<a class="a30" href="{e(a30_url, quote=True)}">a30.run/{e(slug)}</a></div>'
+            f'<h3>{e(title)}</h3>'
+            f'<p class="what">{e(what)}</p>'
+            f'<div class="cmd"><span class="clbl">ps1</span><code>{e(ps_cmd)}</code>'
+            f'<button type="button" class="cp" data-copy="{e(ps_cmd, quote=True)}">copy</button></div>'
+            f'{sh_row}'
+            f'<div class="foot"><div>{tag_html}</div><div>{src_link}</div></div>'
+            f'</article>'
+        )
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AitherNet Catalog -- Services, Agents, Tools, Packs, Skills &amp; Shop</title>
+<link rel="canonical" href="{BASE}/catalog/">
+<meta name="description" content="Auto-generated Aitherium service, agent, tool, pack, skill, and shop catalog with a30.run one-liners.">
+<style>
+:root{{--bg:#07080b;--surface:#0c0e13;--surface2:#12151d;--fg:#eef1f6;--mute:#8e97a8;--line:#1e2330;--acc:#6ea8fe;--acc2:#2ad7d7;--warm:#f08a59}}
+@media (prefers-color-scheme:light){{:root{{--bg:#fbfaf7;--surface:#ffffff;--surface2:#f2efe9;--fg:#1d1b18;--mute:#635e56;--line:#e0dbd1;--acc:#2b4fc2;--acc2:#0f766e;--warm:#c2410c}}}}
+*{{box-sizing:border-box}}
+body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 Inter,system-ui,sans-serif}}
+main{{max-width:1180px;margin:0 auto;padding:24px 16px 64px}}
+nav{{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:18px;font-size:14px}}
+nav a{{color:var(--acc);text-decoration:none}} nav a:hover{{text-decoration:underline}}
+h1{{margin:0 0 6px;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em}}
+.sub{{color:var(--mute);margin:0 0 18px;max-width:780px}}
+.bar{{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}}
+#q{{flex:1;min-width:240px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:15px inherit}}
+#q:focus{{outline:2px solid var(--acc);outline-offset:1px}}
+.meta{{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute)}}
+.pills{{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}}
+.pill{{border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:6px 12px;border-radius:999px;font:13px inherit;cursor:pointer}}
+.pill.on{{background:var(--acc);color:#fff;border-color:var(--acc)}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}}
+.card{{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}}
+.card.hi{{border-color:var(--acc2);box-shadow:0 0 0 2px rgba(42,215,215,.25)}}
+.card[hidden]{{display:none}}
+.top{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}}
+.badge{{font:600 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:6px;background:var(--surface2);border:1px solid var(--line)}}
+.k-launcher{{color:var(--warm)}} .k-shop{{color:#f59e0b}} .k-agent{{color:var(--acc2)}} .k-service{{color:var(--acc)}}
+.price{{font:12px ui-monospace,monospace;color:var(--mute)}}
+.a30{{margin-left:auto;font:12px ui-monospace,monospace;color:var(--acc2);text-decoration:none}}
+.a30:hover{{text-decoration:underline}}
+h3{{margin:0;font-size:16px;line-height:1.3}}
+.what{{margin:0;color:var(--mute);font-size:13.5px;flex:1}}
+.cmd{{display:flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:6px 8px}}
+.clbl{{font:600 11px ui-monospace,monospace;color:var(--mute);flex:none;text-transform:uppercase}}
+.cmd code{{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;white-space:nowrap;flex:1}}
+.cp{{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:6px;padding:3px 8px;font:11.5px ui-monospace,monospace;cursor:pointer}}
+.cp:hover{{border-color:var(--acc)}}
+.foot{{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;margin-top:2px}}
+.foot a{{color:var(--acc);text-decoration:none}}
+.tag{{border:1px solid var(--line);border-radius:8px;padding:1px 6px;margin-right:4px;color:var(--mute);font-size:11px}}
+</style></head><body><main>
+{_NAV}
+<h1>AitherNet Catalog</h1>
+<p class="sub">Every public Aitherium launcher, shop item, service, agent, pack, brick/tool, and skill — auto-generated with live <code>a30.run/&lt;slug&gt;</code> one-liners. Machine-readable JSON: <a href="/catalog.json">/catalog.json</a> &middot; <a href="https://a30.run/catalog.json">a30.run/catalog.json</a>. Built from <code>{e(sha[:12])}</code>.</p>
+<div class="bar">
+  <input id="q" type="search" placeholder="Filter by name, slug, skill, pack, agent, service, or shop item... (press /)" autocomplete="off">
+  <span class="meta" id="shown">{len(entries)} of {len(entries)} shown</span>
+</div>
+<div class="pills" id="pills">{pills}</div>
+<div class="grid" id="grid">{''.join(cards)}</div>
+</main>
+<script>
+(() => {{
+  const q = document.getElementById("q");
+  const shown = document.getElementById("shown");
+  const cards = Array.from(document.querySelectorAll(".card"));
+  const pills = Array.from(document.querySelectorAll(".pill"));
+  let kind = "all";
+  function apply() {{
+    const term = (q.value || "").trim().toLowerCase();
+    let n = 0;
+    for (const c of cards) {{
+      const ok = (kind === "all" || c.dataset.kind === kind) && (!term || c.dataset.hay.includes(term));
+      c.hidden = !ok;
+      if (ok) n++;
+    }}
+    shown.textContent = n + " of " + cards.length + " shown";
+  }}
+  pills.forEach(p => p.addEventListener("click", () => {{
+    kind = p.dataset.kind;
+    pills.forEach(x => x.classList.toggle("on", x === p));
+    apply();
+  }}));
+  q.addEventListener("input", apply);
+  document.addEventListener("keydown", ev => {{
+    if (ev.key === "/" && document.activeElement !== q) {{ ev.preventDefault(); q.focus(); }}
+  }});
+  document.addEventListener("click", ev => {{
+    const b = ev.target.closest(".cp");
+    if (!b) return;
+    navigator.clipboard?.writeText(b.dataset.copy).then(() => {{
+      const old = b.textContent; b.textContent = "copied"; setTimeout(() => b.textContent = old, 1200);
+    }});
+  }});
+  function hiHash() {{
+    cards.forEach(c => c.classList.remove("hi"));
+    const id = decodeURIComponent((location.hash || "").slice(1));
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (el) {{ el.hidden = false; el.classList.add("hi"); el.scrollIntoView({{block: "center"}}); }}
+  }}
+  window.addEventListener("hashchange", hiHash);
+  hiHash();
+}})();
+</script></body></html>
+"""
+
+
+def _write_catalog(root: Path, out: Path, sha: str) -> int:
+    """Publish /catalog/ and /catalog.json when catalog.json sits alongside records/."""
+    cat_file = root.parent / "catalog.json"
+    if not cat_file.is_file():
+        return 0
+    cat = json.loads(cat_file.read_text(encoding="utf-8"))
+    (out / "catalog").mkdir(parents=True, exist_ok=True)
+    (out / "catalog.json").write_text(json.dumps(cat, indent=1, sort_keys=True), encoding="utf-8")
+    (out / "catalog" / "index.html").write_text(_render_catalog_page(cat, sha), encoding="utf-8")
+    return len(cat.get("entries") or [])
+
+
 def build(root: Path, out: Path, state: "Path | None" = None) -> int:
     records, findings = netindex.load(root)
     if not records:
@@ -522,11 +696,12 @@ def build(root: Path, out: Path, state: "Path | None" = None) -> int:
     (out / "index.html").write_text(_page(records, sha, health), encoding="utf-8")
     _write_go(out, idx)
     _write_agent_files(out, records, sha, health)
+    cat_n = _write_catalog(root, out, sha)
     (out / "CNAME").write_text(DOMAIN + "\n", encoding="utf-8")
     hidden = sum(1 for r in records
                  if (health.get(r.id) or {}).get("status") in HIDDEN)
     print(f"built {out}: {len(records)} records ({hidden} hidden by the re-check), "
-          f"{len(idx.names)} names, sha {sha[:12]}")
+          f"{len(idx.names)} names, {cat_n} catalog items, sha {sha[:12]}")
     return 0
 
 
