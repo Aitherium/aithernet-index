@@ -7,9 +7,9 @@
   "integration": 5,
   "launcher": 5,
   "pack": 66,
-  "service": 16,
+  "service": 17,
   "shop": 22,
-  "skill": 105,
+  "skill": 106,
   "stack": 30,
   "tool": 72
  },
@@ -1035,6 +1035,37 @@
    ],
    "title": "AitherStrata -- Sovereign Tiered Storage",
    "what": "Content-addressed, TLS-enforced hot/warm/cold object storage, DLP scanning, and SHA-256 verified archival."
+  },
+  {
+   "a30_sh_url": "https://a30.sh/service/aither-trust",
+   "a30_url": "https://a30.run/service/aither-trust",
+   "aliases": [
+    "report",
+    "aither-trust"
+   ],
+   "category": "Reputation, Trust Gate & Link Abuse Portal",
+   "id": "service:aither-trust",
+   "index_url": "https://index.aitherium.com/catalog/#service:aither-trust",
+   "install_arg": "aither-trust",
+   "install_kind": "service",
+   "kind": "service",
+   "price": "free",
+   "ps_cmd": "irm a30.run/service/aither-trust | iex",
+   "sh_cmd": "curl -sS https://a30.report/",
+   "sh_oneliner": "curl -fsSL a30.sh/service/aither-trust | sh",
+   "site": "https://a30.report",
+   "slug": "service/aither-trust",
+   "source": "https://a30.report",
+   "tags": [
+    "service",
+    "aitheros",
+    "aither-trust",
+    "reputation",
+    "trust",
+    "abuse"
+   ],
+   "title": "AitherTrust -- Reputation, Trust Gate & Link Abuse Portal",
+   "what": "Public link-reputation, domain trust gate (index.aitherium.com), and /api/report-link auto-quarantine portal at a30.report."
   },
   {
    "a30_sh_url": "https://a30.sh/service/aither-veil",
@@ -7551,6 +7582,31 @@
    "what": "Run a model no single box can hold, across every tier you own."
   },
   {
+   "a30_sh_url": "https://a30.sh/skill/pooling-deepseek-v4-flash",
+   "a30_url": "https://a30.run/skill/pooling-deepseek-v4-flash",
+   "aliases": [],
+   "category": "awskill",
+   "id": "skill:pooling-deepseek-v4-flash",
+   "index_url": "https://index.aitherium.com/catalog/#skill:pooling-deepseek-v4-flash",
+   "install_arg": "pooling-deepseek-v4-flash",
+   "install_kind": "adk_skill",
+   "kind": "skill",
+   "price": "free",
+   "ps_cmd": "irm a30.run/skill/pooling-deepseek-v4-flash | iex",
+   "sh_cmd": "adk skills install pooling-deepseek-v4-flash",
+   "sh_oneliner": "curl -fsSL a30.sh/skill/pooling-deepseek-v4-flash | sh",
+   "site": "https://index.aitherium.com/catalog/#skill:pooling-deepseek-v4-flash",
+   "slug": "skill/pooling-deepseek-v4-flash",
+   "source": "https://github.com/Aitherium/awskills/blob/main/skills/pooling-deepseek-v4-flash.md",
+   "tags": [
+    "skill",
+    "awskill",
+    "free"
+   ],
+   "title": "pooling-deepseek-v4-flash",
+   "what": "Run a 284B MoE on small consumer boxes."
+  },
+  {
    "a30_sh_url": "https://a30.sh/skill/prove-it-live",
    "a30_url": "https://a30.run/skill/prove-it-live",
    "aliases": [],
@@ -9017,5 +9073,5 @@
  "generated_by": "gen_a30_catalog",
  "index_url": "https://index.aitherium.com/catalog/",
  "schema": 1,
- "total": 337
+ "total": 339
 }
