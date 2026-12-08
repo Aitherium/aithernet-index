@@ -9,9 +9,9 @@
   "pack": 66,
   "service": 17,
   "shop": 22,
-  "skill": 105,
+  "skill": 108,
   "stack": 30,
-  "tool": 72
+  "tool": 89
  },
  "entries": [
   {
@@ -3611,6 +3611,35 @@
    "what": "Your agent asks you a question - and acts on your answer."
   },
   {
+   "a30_sh_url": "https://a30.sh/tool/awasp",
+   "a30_url": "https://a30.run/tool/awasp",
+   "aliases": [
+    "awasp",
+    "brick/awasp"
+   ],
+   "category": "brick",
+   "id": "tool:awasp",
+   "index_url": "https://index.aitherium.com/catalog/#tool:awasp",
+   "install_arg": "awasp",
+   "install_kind": "aither_add",
+   "kind": "tool",
+   "price": "free",
+   "ps_cmd": "irm a30.run/tool/awasp | iex",
+   "sh_cmd": "git clone --depth 1 https://github.com/Aitherium/awasp {src}/awasp",
+   "sh_oneliner": "curl -fsSL a30.sh/tool/awasp | sh",
+   "site": "https://github.com/Aitherium/awasp",
+   "slug": "tool/awasp",
+   "source": "https://github.com/Aitherium/awasp",
+   "tags": [
+    "tool",
+    "brick",
+    "aw-world",
+    "free"
+   ],
+   "title": "awasp",
+   "what": "Stream a multi-gigabyte model onto a device that cannot hold it all at once."
+  },
+  {
    "a30_sh_url": "https://a30.sh/tool/awavatar",
    "a30_url": "https://a30.run/tool/awavatar",
    "aliases": [
@@ -3696,6 +3725,35 @@
    ],
    "title": "awbeads",
    "what": "A spatial canvas for a page - arrange things, connect them, and keep the arrangement."
+  },
+  {
+   "a30_sh_url": "https://a30.sh/tool/awbench",
+   "a30_url": "https://a30.run/tool/awbench",
+   "aliases": [
+    "awbench",
+    "brick/awbench"
+   ],
+   "category": "brick",
+   "id": "tool:awbench",
+   "index_url": "https://index.aitherium.com/catalog/#tool:awbench",
+   "install_arg": "awbench",
+   "install_kind": "pip",
+   "kind": "tool",
+   "price": "free",
+   "ps_cmd": "irm a30.run/tool/awbench | iex",
+   "sh_cmd": "pip install install awbench",
+   "sh_oneliner": "curl -fsSL a30.sh/tool/awbench | sh",
+   "site": "https://github.com/Aitherium/awbench",
+   "slug": "tool/awbench",
+   "source": "https://github.com/Aitherium/awbench",
+   "tags": [
+    "tool",
+    "brick",
+    "aw-world",
+    "free"
+   ],
+   "title": "awbench",
+   "what": "A hard-oracle benchmark for a served model -- no LLM judge, and no comparison across different item sets."
   },
   {
    "a30_sh_url": "https://a30.sh/tool/awbonsai",
@@ -3785,6 +3843,64 @@
    "what": "A portable browser client - navigate, console, network, DOM, screenshot."
   },
   {
+   "a30_sh_url": "https://a30.sh/tool/awcams",
+   "a30_url": "https://a30.run/tool/awcams",
+   "aliases": [
+    "awcams",
+    "brick/awcams"
+   ],
+   "category": "brick",
+   "id": "tool:awcams",
+   "index_url": "https://index.aitherium.com/catalog/#tool:awcams",
+   "install_arg": "awcams",
+   "install_kind": "pip",
+   "kind": "tool",
+   "price": "free",
+   "ps_cmd": "irm a30.run/tool/awcams | iex",
+   "sh_cmd": "pip install install awcams",
+   "sh_oneliner": "curl -fsSL a30.sh/tool/awcams | sh",
+   "site": "https://github.com/Aitherium/awcams",
+   "slug": "tool/awcams",
+   "source": "https://github.com/Aitherium/awcams",
+   "tags": [
+    "tool",
+    "brick",
+    "aw-world",
+    "free"
+   ],
+   "title": "awcams",
+   "what": "Private camera recording and one-line event summaries, on storage you own."
+  },
+  {
+   "a30_sh_url": "https://a30.sh/tool/awcap",
+   "a30_url": "https://a30.run/tool/awcap",
+   "aliases": [
+    "awcap",
+    "brick/awcap"
+   ],
+   "category": "brick",
+   "id": "tool:awcap",
+   "index_url": "https://index.aitherium.com/catalog/#tool:awcap",
+   "install_arg": "awcap",
+   "install_kind": "pip",
+   "kind": "tool",
+   "price": "free",
+   "ps_cmd": "irm a30.run/tool/awcap | iex",
+   "sh_cmd": "pip install install awcap",
+   "sh_oneliner": "curl -fsSL a30.sh/tool/awcap | sh",
+   "site": "https://github.com/Aitherium/awcap",
+   "slug": "tool/awcap",
+   "source": "https://github.com/Aitherium/awcap",
+   "tags": [
+    "tool",
+    "brick",
+    "aw-world",
+    "free"
+   ],
+   "title": "awcap",
+   "what": "Describe a capability once; call it the same way from CLI, Python, MCP and relay."
+  },
+  {
    "a30_sh_url": "https://a30.sh/tool/awclassify",
    "a30_url": "https://a30.run/tool/awclassify",
    "aliases": [
@@ -3814,6 +3930,35 @@
    "what": "Classify any document -- what it is, who may read it, who it is for, what it is about."
   },
   {
+   "a30_sh_url": "https://a30.sh/tool/awcrowd",
+   "a30_url": "https://a30.run/tool/awcrowd",
+   "aliases": [
+    "awcrowd",
+    "brick/awcrowd"
+   ],
+   "category": "brick",
+   "id": "tool:awcrowd",
+   "index_url": "https://index.aitherium.com/catalog/#tool:awcrowd",
+   "install_arg": "awcrowd",
+   "install_kind": "pip",
+   "kind": "tool",
+   "price": "free",
+   "ps_cmd": "irm a30.run/tool/awcrowd | iex",
+   "sh_cmd": "pip install install awcrowd",
+   "sh_oneliner": "curl -fsSL a30.sh/tool/awcrowd | sh",
+   "site": "https://github.com/Aitherium/awcrowd",
+   "slug": "tool/awcrowd",
+   "source": "https://github.com/Aitherium/awcrowd",
+   "tags": [
+    "tool",
+    "brick",
+    "aw-world",
+    "free"
+   ],
+   "title": "awcrowd",
+   "what": "Ask your crowd, keep every answer, and ask the answers a question."
+  },
+  {
    "a30_sh_url": "https://a30.sh/tool/awdecide",
    "a30_url": "https://a30.run/tool/awdecide",
    "aliases": [
@@ -3841,6 +3986,35 @@
    ],
    "title": "awdecide",
    "what": "One typed-decision contract -- choice / score / bool with a probability -- over a ladder of backends you already run (rules, tiny local..."
+  },
+  {
+   "a30_sh_url": "https://a30.sh/tool/awdeck",
+   "a30_url": "https://a30.run/tool/awdeck",
+   "aliases": [
+    "awdeck",
+    "brick/awdeck"
+   ],
+   "category": "brick",
+   "id": "tool:awdeck",
+   "index_url": "https://index.aitherium.com/catalog/#tool:awdeck",
+   "install_arg": "awdeck",
+   "install_kind": "pip",
+   "kind": "tool",
+   "price": "free",
+   "ps_cmd": "irm a30.run/tool/awdeck | iex",
+   "sh_cmd": "pip install install awdeck",
+   "sh_oneliner": "curl -fsSL a30.sh/tool/awdeck | sh",
+   "site": "https://github.com/Aitherium/awdeck",
+   "slug": "tool/awdeck",
+   "source": "https://github.com/Aitherium/awdeck",
+   "tags": [
+    "tool",
+    "brick",
+    "aw-world",
+    "free"
+   ],
+   "title": "awdeck",
+   "what": "An outline becomes a narrated video -- and the file says which voice really spoke it."
   },
   {
    "a30_sh_url": "https://a30.sh/tool/awdelphi",
@@ -3886,7 +4060,7 @@
    "kind": "tool",
    "price": "free",
    "ps_cmd": "irm a30.run/tool/awdiscord | iex",
-   "sh_cmd": "pip install awdiscord",
+   "sh_cmd": "pip install install awdiscord",
    "sh_oneliner": "curl -fsSL a30.sh/tool/awdiscord | sh",
    "site": "https://github.com/Aitherium/awdiscord",
    "slug": "tool/awdiscord",
@@ -4045,6 +4219,35 @@
    "what": "Point an agent at a file and a command that scores it, and let it improve."
   },
   {
+   "a30_sh_url": "https://a30.sh/tool/awexpress",
+   "a30_url": "https://a30.run/tool/awexpress",
+   "aliases": [
+    "awexpress",
+    "brick/awexpress"
+   ],
+   "category": "brick",
+   "id": "tool:awexpress",
+   "index_url": "https://index.aitherium.com/catalog/#tool:awexpress",
+   "install_arg": "awexpress",
+   "install_kind": "pip",
+   "kind": "tool",
+   "price": "free",
+   "ps_cmd": "irm a30.run/tool/awexpress | iex",
+   "sh_cmd": "pip install install awexpress",
+   "sh_oneliner": "curl -fsSL a30.sh/tool/awexpress | sh",
+   "site": "https://github.com/Aitherium/awexpress",
+   "slug": "tool/awexpress",
+   "source": "https://github.com/Aitherium/awexpress",
+   "tags": [
+    "tool",
+    "brick",
+    "aw-world",
+    "free"
+   ],
+   "title": "awexpress",
+   "what": "One expression pack of stickers, emoji, captions and sounds, compiled for every app."
+  },
+  {
    "a30_sh_url": "https://a30.sh/tool/awfind",
    "a30_url": "https://a30.run/tool/awfind",
    "aliases": [
@@ -4132,6 +4335,35 @@
    "what": "See, search and steer every Claude session from one command."
   },
   {
+   "a30_sh_url": "https://a30.sh/tool/awgather",
+   "a30_url": "https://a30.run/tool/awgather",
+   "aliases": [
+    "awgather",
+    "brick/awgather"
+   ],
+   "category": "brick",
+   "id": "tool:awgather",
+   "index_url": "https://index.aitherium.com/catalog/#tool:awgather",
+   "install_arg": "awgather",
+   "install_kind": "pip",
+   "kind": "tool",
+   "price": "free",
+   "ps_cmd": "irm a30.run/tool/awgather | iex",
+   "sh_cmd": "pip install install awgather",
+   "sh_oneliner": "curl -fsSL a30.sh/tool/awgather | sh",
+   "site": "https://github.com/Aitherium/awgather",
+   "slug": "tool/awgather",
+   "source": "https://github.com/Aitherium/awgather",
+   "tags": [
+    "tool",
+    "brick",
+    "aw-world",
+    "free"
+   ],
+   "title": "awgather",
+   "what": "Community events that live in your calendar and your Discord at once."
+  },
+  {
    "a30_sh_url": "https://a30.sh/tool/awgit",
    "a30_url": "https://a30.run/tool/awgit",
    "aliases": [
@@ -4159,6 +4391,35 @@
    ],
    "title": "awgit",
    "what": "Semantic version control on top of git - edit-ops and leases."
+  },
+  {
+   "a30_sh_url": "https://a30.sh/tool/awgov",
+   "a30_url": "https://a30.run/tool/awgov",
+   "aliases": [
+    "awgov",
+    "brick/awgov"
+   ],
+   "category": "brick",
+   "id": "tool:awgov",
+   "index_url": "https://index.aitherium.com/catalog/#tool:awgov",
+   "install_arg": "awgov",
+   "install_kind": "pip",
+   "kind": "tool",
+   "price": "free",
+   "ps_cmd": "irm a30.run/tool/awgov | iex",
+   "sh_cmd": "pip install install awgov",
+   "sh_oneliner": "curl -fsSL a30.sh/tool/awgov | sh",
+   "site": "https://github.com/Aitherium/awgov",
+   "slug": "tool/awgov",
+   "source": "https://github.com/Aitherium/awgov",
+   "tags": [
+    "tool",
+    "brick",
+    "aw-world",
+    "free"
+   ],
+   "title": "awgov",
+   "what": "One policy decision for every agent tool call -- allow, deny with the lane to use, or needs-owner."
   },
   {
    "a30_sh_url": "https://a30.sh/tool/awgraph",
@@ -4248,6 +4509,35 @@
    "what": "Who is this caller? A directory and session store that fails honestly."
   },
   {
+   "a30_sh_url": "https://a30.sh/tool/awindex",
+   "a30_url": "https://a30.run/tool/awindex",
+   "aliases": [
+    "awindex",
+    "brick/awindex"
+   ],
+   "category": "brick",
+   "id": "tool:awindex",
+   "index_url": "https://index.aitherium.com/catalog/#tool:awindex",
+   "install_arg": "awindex",
+   "install_kind": "pip",
+   "kind": "tool",
+   "price": "free",
+   "ps_cmd": "irm a30.run/tool/awindex | iex",
+   "sh_cmd": "pip install install awindex",
+   "sh_oneliner": "curl -fsSL a30.sh/tool/awindex | sh",
+   "site": "https://github.com/Aitherium/awindex",
+   "slug": "tool/awindex",
+   "source": "https://github.com/Aitherium/awindex",
+   "tags": [
+    "tool",
+    "brick",
+    "aw-world",
+    "free"
+   ],
+   "title": "awindex",
+   "what": "A curated, git-backed map of the internet - .aither keywords and trust you can check."
+  },
+  {
    "a30_sh_url": "https://a30.sh/tool/awkit",
    "a30_url": "https://a30.run/tool/awkit",
    "aliases": [
@@ -4335,6 +4625,35 @@
    "what": "How to run a coding agent so the result survives - the laws, with evidence."
   },
   {
+   "a30_sh_url": "https://a30.sh/tool/awlert",
+   "a30_url": "https://a30.run/tool/awlert",
+   "aliases": [
+    "awlert",
+    "brick/awlert"
+   ],
+   "category": "brick",
+   "id": "tool:awlert",
+   "index_url": "https://index.aitherium.com/catalog/#tool:awlert",
+   "install_arg": "awlert",
+   "install_kind": "pip",
+   "kind": "tool",
+   "price": "free",
+   "ps_cmd": "irm a30.run/tool/awlert | iex",
+   "sh_cmd": "pip install install awlert",
+   "sh_oneliner": "curl -fsSL a30.sh/tool/awlert | sh",
+   "site": "https://github.com/Aitherium/awlert",
+   "slug": "tool/awlert",
+   "source": "https://github.com/Aitherium/awlert",
+   "tags": [
+    "tool",
+    "brick",
+    "aw-world",
+    "free"
+   ],
+   "title": "awlert",
+   "what": "Tamper-evident, Ed25519-signed and AES-256-GCM encrypted lifecycle alerts for services, container updates and atomic OS transitions."
+  },
+  {
    "a30_sh_url": "https://a30.sh/tool/awm",
    "a30_url": "https://a30.run/tool/awm",
    "aliases": [
@@ -4407,7 +4726,7 @@
    "kind": "tool",
    "price": "free",
    "ps_cmd": "irm a30.run/tool/awmine | iex",
-   "sh_cmd": "pip install awmine",
+   "sh_cmd": "pip install install awmine",
    "sh_oneliner": "curl -fsSL a30.sh/tool/awmine | sh",
    "site": "https://github.com/Aitherium/awmine",
    "slug": "tool/awmine",
@@ -4535,7 +4854,7 @@
     "free"
    ],
    "title": "awnix",
-   "what": "A Linux you can hand to an agent - immutable base, capabilities included."
+   "what": "A Linux you can hand to an agent - immutable x86_64 & ARM64 (aarch64) base, capabilities included."
   },
   {
    "a30_sh_url": "https://a30.sh/tool/awnode",
@@ -4625,6 +4944,35 @@
    "what": "Let an agent through your door with a scope, a spend cap, and someone accountable."
   },
   {
+   "a30_sh_url": "https://a30.sh/tool/awplay",
+   "a30_url": "https://a30.run/tool/awplay",
+   "aliases": [
+    "awplay",
+    "brick/awplay"
+   ],
+   "category": "brick",
+   "id": "tool:awplay",
+   "index_url": "https://index.aitherium.com/catalog/#tool:awplay",
+   "install_arg": "awplay",
+   "install_kind": "pip",
+   "kind": "tool",
+   "price": "free",
+   "ps_cmd": "irm a30.run/tool/awplay | iex",
+   "sh_cmd": "pip install install awplay",
+   "sh_oneliner": "curl -fsSL a30.sh/tool/awplay | sh",
+   "site": "https://github.com/Aitherium/awplay",
+   "slug": "tool/awplay",
+   "source": "https://github.com/Aitherium/awplay",
+   "tags": [
+    "tool",
+    "brick",
+    "aw-world",
+    "free"
+   ],
+   "title": "awplay",
+   "what": "Stream a game from your own handheld or PC to your phone, over your own network."
+  },
+  {
    "a30_sh_url": "https://a30.sh/tool/awpool",
    "a30_url": "https://a30.run/tool/awpool",
    "aliases": [
@@ -4654,6 +5002,35 @@
    "what": "The free half of the elastic work pool: dispatches public-safe work onto the free GitHub-hosted runners of the public aw* mirrors, so their..."
   },
   {
+   "a30_sh_url": "https://a30.sh/tool/awport",
+   "a30_url": "https://a30.run/tool/awport",
+   "aliases": [
+    "awport",
+    "brick/awport"
+   ],
+   "category": "brick",
+   "id": "tool:awport",
+   "index_url": "https://index.aitherium.com/catalog/#tool:awport",
+   "install_arg": "awport",
+   "install_kind": "pip",
+   "kind": "tool",
+   "price": "free",
+   "ps_cmd": "irm a30.run/tool/awport | iex",
+   "sh_cmd": "pip install install awport",
+   "sh_oneliner": "curl -fsSL a30.sh/tool/awport | sh",
+   "site": "https://github.com/Aitherium/awport",
+   "slug": "tool/awport",
+   "source": "https://github.com/Aitherium/awport",
+   "tags": [
+    "tool",
+    "brick",
+    "aw-world",
+    "free"
+   ],
+   "title": "awport",
+   "what": "Leased, firewall-gated, forward-secret encrypted TCP/UDP port forwarding across overlay meshes and untrusted hops."
+  },
+  {
    "a30_sh_url": "https://a30.sh/tool/awpredict",
    "a30_url": "https://a30.run/tool/awpredict",
    "aliases": [
@@ -4668,7 +5045,7 @@
    "kind": "tool",
    "price": "free",
    "ps_cmd": "irm a30.run/tool/awpredict | iex",
-   "sh_cmd": "pip install awpredict",
+   "sh_cmd": "pip install install awpredict",
    "sh_oneliner": "curl -fsSL a30.sh/tool/awpredict | sh",
    "site": "https://github.com/Aitherium/awpredict",
    "slug": "tool/awpredict",
@@ -4710,6 +5087,35 @@
    ],
    "title": "awprism",
    "what": "Turn a failure into ranked hypotheses - and say what would confirm each one."
+  },
+  {
+   "a30_sh_url": "https://a30.sh/tool/awprove",
+   "a30_url": "https://a30.run/tool/awprove",
+   "aliases": [
+    "awprove",
+    "brick/awprove"
+   ],
+   "category": "brick",
+   "id": "tool:awprove",
+   "index_url": "https://index.aitherium.com/catalog/#tool:awprove",
+   "install_arg": "awprove",
+   "install_kind": "pip",
+   "kind": "tool",
+   "price": "free",
+   "ps_cmd": "irm a30.run/tool/awprove | iex",
+   "sh_cmd": "pip install install awprove",
+   "sh_oneliner": "curl -fsSL a30.sh/tool/awprove | sh",
+   "site": "https://github.com/Aitherium/awprove",
+   "slug": "tool/awprove",
+   "source": "https://github.com/Aitherium/awprove",
+   "tags": [
+    "tool",
+    "brick",
+    "aw-world",
+    "free"
+   ],
+   "title": "awprove",
+   "what": "Drive a page as the real user, check what rendered, and get a test that goes red if it stops being true."
   },
   {
    "a30_sh_url": "https://a30.sh/tool/awreason",
@@ -5060,6 +5466,35 @@
    "what": "A priority-aware queue and dispatcher for agentic runs and ad-hoc CI builds. It also judges whether the runner pool is big enough for the..."
   },
   {
+   "a30_sh_url": "https://a30.sh/tool/awscope",
+   "a30_url": "https://a30.run/tool/awscope",
+   "aliases": [
+    "awscope",
+    "brick/awscope"
+   ],
+   "category": "brick",
+   "id": "tool:awscope",
+   "index_url": "https://index.aitherium.com/catalog/#tool:awscope",
+   "install_arg": "awscope",
+   "install_kind": "pip",
+   "kind": "tool",
+   "price": "free",
+   "ps_cmd": "irm a30.run/tool/awscope | iex",
+   "sh_cmd": "pip install install awscope",
+   "sh_oneliner": "curl -fsSL a30.sh/tool/awscope | sh",
+   "site": "https://github.com/Aitherium/awscope",
+   "slug": "tool/awscope",
+   "source": "https://github.com/Aitherium/awscope",
+   "tags": [
+    "tool",
+    "brick",
+    "aw-world",
+    "free"
+   ],
+   "title": "awscope",
+   "what": "One scope graph for work and home, where crossing between them takes consent."
+  },
+  {
    "a30_sh_url": "https://a30.sh/tool/awscreen",
    "a30_url": "https://a30.run/tool/awscreen",
    "aliases": [
@@ -5205,6 +5640,35 @@
    "what": "Portable agent skills - self-contained procedures an agent loads on demand."
   },
   {
+   "a30_sh_url": "https://a30.sh/tool/awspace",
+   "a30_url": "https://a30.run/tool/awspace",
+   "aliases": [
+    "awspace",
+    "brick/awspace"
+   ],
+   "category": "brick",
+   "id": "tool:awspace",
+   "index_url": "https://index.aitherium.com/catalog/#tool:awspace",
+   "install_arg": "awspace",
+   "install_kind": "pip",
+   "kind": "tool",
+   "price": "free",
+   "ps_cmd": "irm a30.run/tool/awspace | iex",
+   "sh_cmd": "pip install install awspace",
+   "sh_oneliner": "curl -fsSL a30.sh/tool/awspace | sh",
+   "site": "https://github.com/Aitherium/awspace",
+   "slug": "tool/awspace",
+   "source": "https://github.com/Aitherium/awspace",
+   "tags": [
+    "tool",
+    "brick",
+    "aw-world",
+    "free"
+   ],
+   "title": "awspace",
+   "what": "Turn any README.md or Space template into a GitHub Pages site and AitherSpaces org/profile card."
+  },
+  {
    "a30_sh_url": "https://a30.sh/tool/awsprite",
    "a30_url": "https://a30.run/tool/awsprite",
    "aliases": [
@@ -5261,6 +5725,35 @@
    ],
    "title": "awstorage",
    "what": "Every drive on every node, indexed, classified and diffed -- so you can see what you own before you delete it."
+  },
+  {
+   "a30_sh_url": "https://a30.sh/tool/awstream",
+   "a30_url": "https://a30.run/tool/awstream",
+   "aliases": [
+    "awstream",
+    "brick/awstream"
+   ],
+   "category": "brick",
+   "id": "tool:awstream",
+   "index_url": "https://index.aitherium.com/catalog/#tool:awstream",
+   "install_arg": "awstream",
+   "install_kind": "pip",
+   "kind": "tool",
+   "price": "free",
+   "ps_cmd": "irm a30.run/tool/awstream | iex",
+   "sh_cmd": "pip install install awstream",
+   "sh_oneliner": "curl -fsSL a30.sh/tool/awstream | sh",
+   "site": "https://github.com/Aitherium/awstream",
+   "slug": "tool/awstream",
+   "source": "https://github.com/Aitherium/awstream",
+   "tags": [
+    "tool",
+    "brick",
+    "aw-world",
+    "free"
+   ],
+   "title": "awstream",
+   "what": "Dual-stream producer for YouTube Live and Discord Voice with OBS control and a live 1080p Browser Source HUD."
   },
   {
    "a30_sh_url": "https://a30.sh/tool/awsuite",
@@ -6284,6 +6777,31 @@
    ],
    "title": "aitherzero",
    "what": "Provision any machine from one config file and a library of numbered PowerShell automation-scripts."
+  },
+  {
+   "a30_sh_url": "https://a30.sh/skill/antigravity-setup",
+   "a30_url": "https://a30.run/skill/antigravity-setup",
+   "aliases": [],
+   "category": "awskill",
+   "id": "skill:antigravity-setup",
+   "index_url": "https://index.aitherium.com/catalog/#skill:antigravity-setup",
+   "install_arg": "antigravity-setup",
+   "install_kind": "adk_skill",
+   "kind": "skill",
+   "price": "free",
+   "ps_cmd": "irm a30.run/skill/antigravity-setup | iex",
+   "sh_cmd": "adk skills install antigravity-setup",
+   "sh_oneliner": "curl -fsSL a30.sh/skill/antigravity-setup | sh",
+   "site": "https://index.aitherium.com/catalog/#skill:antigravity-setup",
+   "slug": "skill/antigravity-setup",
+   "source": "https://github.com/Aitherium/awskills/blob/main/skills/antigravity-setup.md",
+   "tags": [
+    "skill",
+    "awskill",
+    "free"
+   ],
+   "title": "antigravity-setup",
+   "what": "Install, audit, and toggle Google Antigravity 2.0 + CLI for AitherOS agents: run `adk antigravity setup` and `adk antigravity doctor`..."
   },
   {
    "a30_sh_url": "https://a30.sh/skill/awconnect",
@@ -7586,6 +8104,31 @@
    "what": "Join the OmniNode P2P inference mesh in one command."
   },
   {
+   "a30_sh_url": "https://a30.sh/skill/openaw",
+   "a30_url": "https://a30.run/skill/openaw",
+   "aliases": [],
+   "category": "awskill",
+   "id": "skill:openaw",
+   "index_url": "https://index.aitherium.com/catalog/#skill:openaw",
+   "install_arg": "openaw",
+   "install_kind": "adk_skill",
+   "kind": "skill",
+   "price": "free",
+   "ps_cmd": "irm a30.run/skill/openaw | iex",
+   "sh_cmd": "adk skills install openaw",
+   "sh_oneliner": "curl -fsSL a30.sh/skill/openaw | sh",
+   "site": "https://index.aitherium.com/catalog/#skill:openaw",
+   "slug": "skill/openaw",
+   "source": "https://github.com/Aitherium/awskills/blob/main/skills/openaw.md",
+   "tags": [
+    "skill",
+    "awskill",
+    "free"
+   ],
+   "title": "openaw",
+   "what": "Connect any agent or script to openAW (https://www.openaw.org) via its Bearer-authenticated REST API, Streamable HTTP MCP server (14..."
+  },
+  {
    "a30_sh_url": "https://a30.sh/skill/openclaw",
    "a30_url": "https://a30.run/skill/openclaw",
    "aliases": [],
@@ -7659,6 +8202,31 @@
    ],
    "title": "pooled-inference",
    "what": "Run a model no single box can hold, across every tier you own."
+  },
+  {
+   "a30_sh_url": "https://a30.sh/skill/pooling-deepseek-v4-flash",
+   "a30_url": "https://a30.run/skill/pooling-deepseek-v4-flash",
+   "aliases": [],
+   "category": "awskill",
+   "id": "skill:pooling-deepseek-v4-flash",
+   "index_url": "https://index.aitherium.com/catalog/#skill:pooling-deepseek-v4-flash",
+   "install_arg": "pooling-deepseek-v4-flash",
+   "install_kind": "adk_skill",
+   "kind": "skill",
+   "price": "free",
+   "ps_cmd": "irm a30.run/skill/pooling-deepseek-v4-flash | iex",
+   "sh_cmd": "adk skills install pooling-deepseek-v4-flash",
+   "sh_oneliner": "curl -fsSL a30.sh/skill/pooling-deepseek-v4-flash | sh",
+   "site": "https://index.aitherium.com/catalog/#skill:pooling-deepseek-v4-flash",
+   "slug": "skill/pooling-deepseek-v4-flash",
+   "source": "https://github.com/Aitherium/awskills/blob/main/skills/pooling-deepseek-v4-flash.md",
+   "tags": [
+    "skill",
+    "awskill",
+    "free"
+   ],
+   "title": "pooling-deepseek-v4-flash",
+   "what": "Run a 284B MoE on small consumer boxes."
   },
   {
    "a30_sh_url": "https://a30.sh/skill/prove-it-live",
@@ -8511,7 +9079,7 @@
    "kind": "stack",
    "price": "free",
    "ps_cmd": "irm a30.run/stack/mine-what-you-ran | iex",
-   "sh_cmd": "pip install install awtoll",
+   "sh_cmd": "pip install install awmine",
    "sh_oneliner": "curl -fsSL a30.sh/stack/mine-what-you-ran | sh",
    "site": "https://index.aitherium.com/catalog/#stack:mine-what-you-ran",
    "slug": "stack/mine-what-you-ran",
@@ -9127,5 +9695,5 @@
  "generated_by": "gen_a30_catalog",
  "index_url": "https://index.aitherium.com/catalog/",
  "schema": 1,
- "total": 338
+ "total": 358
 }
