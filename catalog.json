@@ -1649,14 +1649,16 @@
    "source": "https://github.com/Aitherium/awdk",
    "tags": [
     "agent_pack",
+    "awdk",
     "base",
     "core",
     "free",
     "orchestrator",
-    "pack"
+    "pack",
+    "starter-pack"
    ],
-   "title": "Aither Core",
-   "what": "The sovereign orchestrator \u2014 your base AI agent"
+   "title": "Aither Core (AWDK CLI Starter Pack)",
+   "what": "Public open-source awdk CLI starter agent pack \u2014 base local AI orchestrator (distinct from the private Aitherium/aither-core enterprise appliance)"
   },
   {
    "a30_sh_url": "https://a30.sh/pack/aitherium",
