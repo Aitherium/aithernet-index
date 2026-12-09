@@ -1,0 +1,120 @@
+{
+  "source": "https://receipts.a30.run/sitemap.xml",
+  "directory": "https://receipts.a30.run/directory",
+  "synced_at": "2026-12-09T21:11:28Z",
+  "count": 8,
+  "entries": [
+    {
+      "id": "receipts.a30.run",
+      "slug": "receipts",
+      "url": "https://receipts.a30.run/",
+      "name": "Aither Receipts",
+      "title": "Aither Receipts · T3 Code (2a99314a) Public Audit & Local-First Stack",
+      "description": "Your coding agent shouldn't phone home. Commit-pinned receipts for pingdotgg/t3code at 2a99314a (v0.1.12), our own egress audit, and the 6-surface local-first Aither stack.",
+      "updated_at": "2026-12-09T21:11:47.227Z",
+      "tags": [
+        "receipt",
+        "a30.run",
+        "receipts"
+      ]
+    },
+    {
+      "id": "qwen4-35b.a30.run",
+      "slug": "qwen4-35b",
+      "url": "https://qwen4-35b.a30.run/",
+      "name": "Qwen4-35B Field Notes",
+      "title": "Qwen4-35B-A3B Multi-Turn Coding Field Notes · Real Production Receipts",
+      "description": "Zero benchmarks, zero toy demos. Honest multi-turn production coding field notes, live local token/KV-cache telemetry, and anti-loop settings on Qwen4-35B-A3B (1.75 bpw ternary on custom CUDA awzeal).",
+      "updated_at": "2026-12-09T19:14:19.213Z",
+      "tags": [
+        "receipt",
+        "a30.run",
+        "qwen4-35b"
+      ]
+    },
+    {
+      "id": "awzeal.a30.run",
+      "slug": "awzeal",
+      "url": "https://awzeal.a30.run/",
+      "name": "awzeal · 3-Plane Rust Core",
+      "title": "Awnixmas Day 3 · awzeal-d Live on RTX 5090 (174.37 tok/s) + Zero-Python 3-Plane Rust Core",
+      "description": "Awnixmas Day 3 receipts: awzeal-d live on RTX 5090 at 174.37 tok/s B=1 (100% greedy parity) plus Apache-2.0 aither-trustd & aither-opsd cutting core RAM 98.6× to 23.54 MiB.",
+      "updated_at": "2026-12-09T19:14:17.973Z",
+      "tags": [
+        "receipt",
+        "a30.run",
+        "awzeal"
+      ]
+    },
+    {
+      "id": "hard51.a30.run",
+      "slug": "hard51",
+      "url": "https://hard51.a30.run/",
+      "name": "HARD-51 Receipts",
+      "title": "AitherOS Fusion · 80.4% Pass@1 on SWE-bench Pro V2 HARD-51 ($18.98 Total)",
+      "description": "Verified 41/51 (80.4%) pass@1 receipt on SWE-bench Pro V2 HARD-51 for $18.98 total ($0.088 median/task), plus 1,000,000 isolated zero-libc WASM agents in 188.97s ($0) and 28 Lean 4 Olympiad proofs on one desk.",
+      "updated_at": "2026-12-09T19:14:06.568Z",
+      "tags": [
+        "receipt",
+        "a30.run",
+        "hard51"
+      ]
+    },
+    {
+      "id": "android.a30.run",
+      "slug": "android",
+      "url": "https://android.a30.run/",
+      "name": "Aither for Android",
+      "title": "Aither for Android v1.7.0 · Install Guide, Whisper Voice Dictation & AitherBits-4B",
+      "description": "Install Aither for Android v1.7.0 (16.6 MB, Android 10+): keep Gboard and add real on-device Whisper AI voice dictation + AitherBits-4B v2 (PTQ1_0) on-phone AI. No Play Store required.",
+      "updated_at": "2026-12-09T18:15:40.010Z",
+      "tags": [
+        "receipt",
+        "a30.run",
+        "android"
+      ]
+    },
+    {
+      "id": "hermes.a30.run",
+      "slug": "hermes",
+      "url": "https://hermes.a30.run/",
+      "name": "Self-Host Hermes 1.0",
+      "title": "Self-Host Hermes 1.0 · AitherZeal-35B, AitherBits-4B, awtunnel Mesh & awdk (No Account Needed)",
+      "description": "Open-source CLI bricks and open-weight ternary models (AitherZeal-35B-v2 & AitherBits-4B-v2) to self-host Hermes Agent 1.0 on your own GPUs, laptops, and Headscale WireGuard mesh — zero account required. Managed hosting at Aitherium is strictly optional.",
+      "updated_at": "2026-12-09T17:45:23.661Z",
+      "tags": [
+        "receipt",
+        "a30.run",
+        "hermes"
+      ]
+    },
+    {
+      "id": "awspace.a30.run",
+      "slug": "awspace",
+      "url": "https://awspace.a30.run/",
+      "name": "awspace 1.0.0",
+      "title": "awspace 1.0.0 · Sovereign GitHub Pages Spaces & P-256 Signed Org Cards",
+      "description": "Turn any README.md or Space template into a static GitHub Pages site and a P-256 signed space.json org/profile card across AitherSpaces, Aionyn, openAW, and Tagalong Town — zero dependencies, offline-first, MIT.",
+      "updated_at": "2026-12-08T22:04:37.647Z",
+      "tags": [
+        "receipt",
+        "a30.run",
+        "awspace"
+      ]
+    },
+    {
+      "id": "iris.a30.run",
+      "slug": "iris",
+      "url": "https://iris.a30.run/",
+      "name": "Iris Studio Showcase",
+      "title": "Iris × Eusyra Studio · Live Nano Banana 3 (Layers, Masks, SVG, 8K) & Genie 4 World Showcase",
+      "description": "Live production outputs from Iris × Eusyra Studio on AitherOS: native RGBA transparency, hex/font typography, editable layered SVG, 4-layer decomposition, hard binary mask editing, 65 MP (10752×6048) 8K upscaling, and a 120-frame Genie 4 interactive world rollout.",
+      "updated_at": "2026-12-08T21:43:07.969Z",
+      "tags": [
+        "receipt",
+        "a30.run",
+        "iris"
+      ]
+    }
+  ]
+}

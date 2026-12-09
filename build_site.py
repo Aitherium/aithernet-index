@@ -27,6 +27,7 @@ is never published past a failing gate. Exit 2 when there are no records.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import html
 import json
 import subprocess
@@ -83,7 +84,7 @@ def _slug(r: netindex.Record) -> str:
 
 
 _SCHEMA_TYPE = {"business": "LocalBusiness", "org": "Organization", "dataset": "Dataset",
-                "service": "WebApplication"}
+                "service": "WebApplication", "receipt": "TechArticle"}
 
 
 def jsonld(r: netindex.Record) -> dict:
@@ -132,6 +133,7 @@ dd{margin:0;overflow-wrap:anywhere} nav a{margin-right:14px;display:inline-block
 </style>"""
 
 _NAV = ('<nav><a href="/">Index</a><a href="/catalog/"><b>Catalog (a30.run)</b></a>'
+        '<a href="/receipts/"><b>Receipts (a30.run)</b></a>'
         '<a href="/claim/">List or claim your business</a>'
         '<a href="/llms.txt">llms.txt</a><a href="/index.json">index.json</a>'
         f'<a href="{REPO}">Source</a></nav>')
@@ -195,6 +197,15 @@ def _entry_page(r: netindex.Record, sha: str, health: "dict | None" = None) -> s
         facts.append(f"<dt>SHA-256</dt><dd><code>{e(dl['sha256'])}</code>"
                      + (f" ({e(dl['asset'])})" if dl.get("asset") else "") + "</dd>")
     src = f"{REPO}/blob/main/records/{_slug(r)}.json"
+    source_note = (
+        f'This receipt is synced from <a href="https://receipts.a30.run/sitemap.xml">'
+        f'receipts.a30.run/sitemap.xml</a> and <a href="{REPO}/blob/main/receipts.json">'
+        f'receipts.json</a>. Built from <code>{e(sha[:12])}</code>.'
+        if r.kind == "receipt" and r.path is None else
+        f'This listing is one file in a public git repository: '
+        f'<a href="{e(src, quote=True)}">records/{e(_slug(r))}.json</a>. Every change to it is a '
+        f'reviewed commit with an author. Built from <code>{e(sha[:12])}</code>.'
+    )
     desc = str(listing.get("description") or r.title)
     robots = ("<meta name='robots' content='noindex'>"
               if entry.get("status") in HIDDEN else "")
@@ -212,9 +223,7 @@ by {e(str(v.get('by', '')))} ({e(str(v.get('method', '')))})</p>
 {_status_notice(r, entry)}
 <dl><dt>Website</dt><dd>{site}</dd>{''.join(facts)}</dl>
 <h2>Where this comes from</h2>
-<p>This listing is one file in a public git repository:
-<a href="{e(src, quote=True)}">records/{e(_slug(r))}.json</a>. Every change to it is a
-reviewed commit with an author. Built from <code>{e(sha[:12])}</code>.</p>
+<p>{source_note}</p>
 <p>Is this yours? <a href="/claim/">Claim it or correct it</a>. It costs nothing and
 asks you to give up nothing.</p>
 </body></html>
@@ -279,6 +288,8 @@ data works.</li>
 def _llms(records: list, sha: str, health: "dict | None" = None) -> str:
     biz = [r for r in records if r.kind in ("business", "org")
            and ((health or {}).get(r.id) or {}).get("status") not in HIDDEN]
+    receipts = [r for r in records if r.kind == "receipt"
+                and ((health or {}).get(r.id) or {}).get("status") not in HIDDEN]
     lines = [
         "# AitherNet Index",
         "",
@@ -291,11 +302,13 @@ def _llms(records: list, sha: str, health: "dict | None" = None) -> str:
         f"- [Service / Agent / Tool / Pack / Skill / Shop Catalog]({BASE}/catalog/) "
         f"([JSON]({BASE}/catalog.json)): every public Aitherium service, agent, pack, "
         "brick/tool, skill, and shop item with auto-generated `https://a30.run/<slug>` one-liners.",
+        f"- [Public Receipts Directory]({BASE}/receipts/) ([JSON]({BASE}/receipts.json)): "
+        "verified engineering dossiers, field notes, and live production receipts hosted on `*.a30.run`.",
         f"- [Every record as JSON]({BASE}/index.json): each record, its trust tier, its "
         "re-check status and the source commit.",
         f"- Resolve a keyword: GET {BASE}/n/<name>.aither.json (404 means not in the index; "
         "the resolver never guesses).",
-        f"- Entry pages: {BASE}/e/<id>/ carry schema.org JSON-LD (LocalBusiness, Organization, WebSite).",
+        f"- Entry pages: {BASE}/e/<id>/ carry schema.org JSON-LD (LocalBusiness, Organization, TechArticle, WebSite).",
         f"- [Sitemap]({BASE}/sitemap.xml)",
         "- Python and MCP: `pip install awindex`, then `awindex resolve <name>` or "
         "`awindex mcp` (an MCP server over stdio).",
@@ -319,6 +332,12 @@ def _llms(records: list, sha: str, health: "dict | None" = None) -> str:
         "No terms to accept and no release of legal claims.",
         f"- [Contribution guide]({REPO}/blob/main/CONTRIBUTING.md)",
     ]
+    if receipts:
+        lines += ["", "## Public receipts (*.a30.run)"]
+        for r in receipts:
+            desc = str((r.listing or {}).get("description") or "").strip()
+            suffix = f" — {desc}" if desc else ""
+            lines.append(f"- [{r.title}]({r.url}) ([index]({BASE}/e/{_slug(r)}/)){suffix}")
     if biz:
         lines += ["", "## Businesses and organisations"]
         for r in sorted(biz, key=lambda x: x.title.lower()):
@@ -337,7 +356,9 @@ Sitemap: {base}/sitemap.xml
 
 
 def _sitemap(records: list) -> str:
-    urls = [f"{BASE}/", f"{BASE}/catalog/", f"{BASE}/claim/"] + [f"{BASE}/e/{_slug(r)}/" for r in records]
+    urls = [f"{BASE}/", f"{BASE}/catalog/", f"{BASE}/receipts/", f"{BASE}/claim/"] + [
+        f"{BASE}/e/{_slug(r)}/" for r in records
+    ]
     body = "".join(f"<url><loc>{html.escape(u)}</loc></url>" for u in sorted(set(urls)))
     return ('<?xml version="1.0" encoding="UTF-8"?>'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>\n")
@@ -425,9 +446,11 @@ a{{color:var(--acc)}} code{{font-size:13px}} .m{{color:var(--mute);font-size:13p
 .tag{{border:1px solid var(--line);border-radius:9px;font-size:12px;margin-right:4px;padding:0 6px}}
 </style></head><body>
 <nav style="margin-bottom:12px"><a href="/catalog/"><b>Service / Agent / Tool / Skill / Shop Catalog (a30.run)</b></a> &middot;
+<a href="/receipts/"><b>Receipts (a30.run)</b></a> &middot;
 <a href="/claim/">List or claim your business</a> &middot;
 <a href="/llms.txt">llms.txt</a> &middot; <a href="/index.json">index.json</a> &middot;
 <a href="/catalog.json">catalog.json</a> &middot;
+<a href="/receipts.json">receipts.json</a> &middot;
 <a href="https://github.com/Aitherium/aithernet-index">source</a></nav>
 <h1>AitherNet Index</h1>
 <p>A hand-curated map of the internet, kept in git. Every entry records who checked it
@@ -695,6 +718,167 @@ h3{{margin:0;font-size:16px;line-height:1.3}}
 """
 
 
+def _load_receipts(root: Path) -> "tuple[dict | None, list[netindex.Record]]":
+    """Load public *.a30.run receipts from ``receipts.json`` beside ``records/``."""
+    rec_file = root.parent / "receipts.json"
+    if not rec_file.is_file():
+        return None, []
+    data = json.loads(rec_file.read_text(encoding="utf-8"))
+    entries = list(data.get("entries") or [])
+    today_iso = dt.date.today().isoformat()
+    out: list = []
+    for item in entries:
+        if not isinstance(item, dict):
+            continue
+        slug = str(item.get("slug") or "").strip().lower()
+        url = str(item.get("url") or (f"https://{slug}.a30.run/" if slug else "")).strip()
+        rid = str(item.get("id") or (f"{slug}.a30.run" if slug else "")).strip()
+        title = str(item.get("title") or item.get("name") or rid).strip()
+        if not rid or not title or not url.startswith("https://"):
+            continue
+        updated = str(item.get("updated_at") or "").strip()
+        at = updated[:10] if len(updated) >= 10 else today_iso
+        try:
+            if dt.date.fromisoformat(at) > dt.date.today():
+                at = today_iso
+        except ValueError:
+            at = today_iso
+        desc = " ".join(str(item.get("description") or "").split())[:500]
+        listing: dict = {"category": "receipt"}
+        if desc:
+            listing["description"] = desc
+        tags = [str(t) for t in (item.get("tags") or ["receipt", "a30.run"]) if t]
+        out.append(netindex.Record(
+            id=rid,
+            kind="receipt",
+            title=title,
+            url=url,
+            tags=tags,
+            names=[],
+            route={"type": "web", "target": url},
+            edges=[],
+            provenance={
+                "added_by": "receipts.a30.run",
+                "sources": [str(data.get("source") or "https://receipts.a30.run/sitemap.xml")],
+                "validated": {"at": at, "by": "receipts.a30.run", "method": "owner-asserted"},
+            },
+            listing=listing,
+            download={},
+            path=None,
+        ))
+    return data, out
+
+
+def _render_receipts_page(rec_data: dict, sha: str) -> str:
+    e = html.escape
+    entries = list(rec_data.get("entries") or [])
+    synced_at = str(rec_data.get("synced_at") or "")
+    cards = []
+    for item in entries:
+        slug = str(item.get("slug") or "")
+        rid = str(item.get("id") or f"{slug}.a30.run")
+        url = str(item.get("url") or f"https://{slug}.a30.run/")
+        title = str(item.get("title") or item.get("name") or rid)
+        desc = str(item.get("description") or "")
+        updated = str(item.get("updated_at") or "")[:10]
+        tags = [str(t) for t in (item.get("tags") or [])]
+        hay = " ".join([slug, rid, title, desc] + tags).lower()
+        tag_html = "".join(f'<span class="tag">{e(t)}</span>' for t in tags[:5])
+        cards.append(
+            f'<article class="card" id="{e(rid, quote=True)}" data-hay="{e(hay, quote=True)}">'
+            f'<div class="top"><span class="badge k-receipt">receipt</span>'
+            f'<span class="slug">{e(slug)}.a30.run</span>'
+            f'<span class="date">{e(updated)}</span></div>'
+            f'<h3><a href="{e(url, quote=True)}" rel="noopener">{e(title)}</a></h3>'
+            f'<p class="what">{e(desc)}</p>'
+            f'<div class="foot"><div>{tag_html}</div>'
+            f'<div class="links"><a href="/e/{e(rid.replace(":", "_"), quote=True)}/">record</a> &middot; '
+            f'<a class="cta" href="{e(url, quote=True)}" rel="noopener">Open receipt &rarr;</a></div></div>'
+            f'</article>'
+        )
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Public Receipts Directory (*.a30.run) | AitherNet Index</title>
+<link rel="canonical" href="{BASE}/receipts/">
+<meta name="description" content="Public index of verified engineering dossiers, field notes, and live production receipts hosted on *.a30.run.">
+<style>
+:root{{--bg:#07080b;--surface:#0c0e13;--surface2:#12151d;--fg:#eef1f6;--mute:#8e97a8;--line:#1e2330;--acc:#6ea8fe;--acc2:#2ad7d7}}
+@media (prefers-color-scheme:light){{:root{{--bg:#fbfaf7;--surface:#ffffff;--surface2:#f2efe9;--fg:#1d1b18;--mute:#635e56;--line:#e0dbd1;--acc:#2b4fc2;--acc2:#0f766e}}}}
+*{{box-sizing:border-box}}
+body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 Inter,system-ui,sans-serif}}
+main{{max-width:1180px;margin:0 auto;padding:24px 16px 64px}}
+nav{{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:18px;font-size:14px}}
+nav a{{color:var(--acc);text-decoration:none}} nav a:hover{{text-decoration:underline}}
+h1{{margin:0 0 6px;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em}}
+.sub{{color:var(--mute);margin:0 0 18px;max-width:820px}}
+.sub a{{color:var(--acc)}}
+.bar{{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 18px}}
+#q{{flex:1;min-width:240px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:15px inherit}}
+#q:focus{{outline:2px solid var(--acc);outline-offset:1px}}
+.meta{{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute)}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}}
+.card{{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}}
+.card[hidden]{{display:none}}
+.top{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}}
+.badge{{font:600 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:6px;background:var(--surface2);border:1px solid var(--line)}}
+.k-receipt{{color:var(--acc2);border-color:rgba(42,215,215,.35)}}
+.slug{{font:12px ui-monospace,Menlo,monospace;color:var(--acc)}}
+.date{{margin-left:auto;font:12px ui-monospace,Menlo,monospace;color:var(--mute)}}
+h3{{margin:0;font-size:17px;line-height:1.35}}
+h3 a{{color:var(--fg);text-decoration:none}} h3 a:hover{{text-decoration:underline}}
+.what{{margin:0;color:var(--mute);font-size:13.5px;flex:1}}
+.foot{{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;margin-top:4px;flex-wrap:wrap}}
+.links a{{color:var(--acc);text-decoration:none}} .links a:hover{{text-decoration:underline}}
+.cta{{font:600 12.5px ui-monospace,Menlo,monospace}}
+.tag{{border:1px solid var(--line);border-radius:8px;padding:1px 6px;margin-right:4px;color:var(--mute);font-size:11px}}
+</style></head><body><main>
+{_NAV}
+<h1>Public Receipts Directory</h1>
+<p class="sub">Verified engineering dossiers, field notes, and live production receipts hosted on <code>*.a30.run</code> — automatically synced from <a href="https://receipts.a30.run/directory">receipts.a30.run/directory</a> and <a href="https://receipts.a30.run/sitemap.xml">sitemap.xml</a>. Machine-readable JSON: <a href="/receipts.json">/receipts.json</a> &middot; <a href="/index.json">/index.json</a>. Synced <code>{e(synced_at)}</code> &middot; built from <code>{e(sha[:12])}</code>.</p>
+<div class="bar">
+  <input id="q" type="search" placeholder="Filter public *.a30.run receipts by slug, title, or topic... (press /)" autocomplete="off">
+  <span class="meta" id="shown">{len(entries)} of {len(entries)} shown</span>
+</div>
+<div class="grid" id="grid">{''.join(cards)}</div>
+</main>
+<script>
+(() => {{
+  const q = document.getElementById("q");
+  const shown = document.getElementById("shown");
+  const cards = Array.from(document.querySelectorAll(".card"));
+  function apply() {{
+    const term = (q.value || "").trim().toLowerCase();
+    let n = 0;
+    for (const c of cards) {{
+      const ok = !term || c.dataset.hay.includes(term);
+      c.hidden = !ok;
+      if (ok) n++;
+    }}
+    shown.textContent = n + " of " + cards.length + " shown";
+  }}
+  q.addEventListener("input", apply);
+  document.addEventListener("keydown", ev => {{
+    if (ev.key === "/" && document.activeElement !== q) {{ ev.preventDefault(); q.focus(); }}
+  }});
+}})();
+</script></body></html>
+"""
+
+
+def _write_receipts(out: Path, sha: str, rec_data: "dict | None") -> int:
+    """Publish /receipts/ and /receipts.json when receipts.json sits alongside records/."""
+    if not rec_data:
+        return 0
+    (out / "receipts").mkdir(parents=True, exist_ok=True)
+    (out / "receipts.json").write_text(
+        json.dumps(rec_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    (out / "receipts" / "index.html").write_text(
+        _render_receipts_page(rec_data, sha), encoding="utf-8"
+    )
+    return len(rec_data.get("entries") or [])
+
+
 def _write_catalog(root: Path, out: Path, sha: str) -> int:
     """Publish /catalog/ and /catalog.json when catalog.json sits alongside records/."""
     cat_file = root.parent / "catalog.json"
@@ -724,24 +908,36 @@ def build(root: Path, out: Path, state: "Path | None" = None) -> int:
             print(f)
         print("refusing to publish a failing index")
         return 1
+    rec_data, receipt_records = _load_receipts(root)
+    existing_ids = {r.id for r in records}
+    merged_receipts = [r for r in receipt_records if r.id not in existing_ids]
+    if merged_receipts:
+        rec_findings = netindex.validate(merged_receipts)
+        if rec_findings:
+            for f in rec_findings:
+                print(f)
+            print("refusing to publish failing receipt records")
+            return 1
+    all_records = records + merged_receipts
     sha = _sha(root)
-    idx = netindex.Index(records)
+    idx = netindex.Index(all_records)
     (out / "n").mkdir(parents=True, exist_ok=True)
-    payload = {"source_sha": sha, "records": [_record_dict(r, health) for r in records]}
+    payload = {"source_sha": sha, "records": [_record_dict(r, health) for r in all_records]}
     (out / "index.json").write_text(json.dumps(payload, indent=1), encoding="utf-8")
     for name in idx.names:
         hit = idx.resolve(name)
         hit["source_sha"] = sha
         hit["trust"] = netindex.TIERS[netindex.trust(idx.records[hit["id"]])]
         (out / "n" / f"{name}.json").write_text(json.dumps(hit, indent=1), encoding="utf-8")
-    (out / "index.html").write_text(_page(records, sha, health), encoding="utf-8")
+    (out / "index.html").write_text(_page(all_records, sha, health), encoding="utf-8")
     _write_go(out, idx)
-    _write_agent_files(out, records, sha, health)
+    _write_agent_files(out, all_records, sha, health)
     cat_n = _write_catalog(root, out, sha)
+    rec_n = _write_receipts(out, sha, rec_data)
     (out / "CNAME").write_text(DOMAIN + "\n", encoding="utf-8")
-    hidden = sum(1 for r in records
+    hidden = sum(1 for r in all_records
                  if (health.get(r.id) or {}).get("status") in HIDDEN)
-    print(f"built {out}: {len(records)} records ({hidden} hidden by the re-check), "
+    print(f"built {out}: {len(all_records)} records ({rec_n} receipts, {hidden} hidden by the re-check), "
           f"{len(idx.names)} names, {cat_n} catalog items, sha {sha[:12]}")
     return 0
 

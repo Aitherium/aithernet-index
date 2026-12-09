@@ -38,7 +38,7 @@ DEFAULT_ROOT = Path(os.environ.get("AWINDEX_ROOT")
 # app / model / artifact = a download behind an a30.link short link: its facts live in
 # ``download`` (slug, short, target, sha256), validated by NI011.
 KINDS = {"site", "service", "org", "gate", "world", "dataset",
-         "garden", "room", "space", "business", "app", "model", "artifact"}
+         "garden", "room", "space", "business", "app", "model", "artifact", "receipt"}
 DOWNLOAD_KEYS = {"slug", "short", "target", "sha256", "asset"}
 SHORT_PREFIX = "https://a30.link/"
 _SHA256 = re.compile("^[0-9a-f]{64}$")
