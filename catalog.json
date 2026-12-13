@@ -11,7 +11,7 @@
   "shop": 22,
   "skill": 108,
   "stack": 30,
-  "tool": 89
+  "tool": 90
  },
  "entries": [
   {
@@ -3930,6 +3930,35 @@
    ],
    "title": "awclassify",
    "what": "Classify any document -- what it is, who may read it, who it is for, what it is about."
+  },
+  {
+   "a30_sh_url": "https://a30.sh/tool/awcode",
+   "a30_url": "https://a30.run/tool/awcode",
+   "aliases": [
+    "awcode",
+    "brick/awcode"
+   ],
+   "category": "brick",
+   "id": "tool:awcode",
+   "index_url": "https://index.aitherium.com/catalog/#tool:awcode",
+   "install_arg": "awcode",
+   "install_kind": "aither_add",
+   "kind": "tool",
+   "price": "free",
+   "ps_cmd": "irm a30.run/tool/awcode | iex",
+   "sh_cmd": "git clone --depth 1 https://github.com/Aitherium/awcode {src}/awcode",
+   "sh_oneliner": "curl -fsSL a30.sh/tool/awcode | sh",
+   "site": "https://github.com/Aitherium/awcode",
+   "slug": "tool/awcode",
+   "source": "https://github.com/Aitherium/awcode",
+   "tags": [
+    "tool",
+    "brick",
+    "aw-world",
+    "free"
+   ],
+   "title": "awcode",
+   "what": "Native Rust GPUI IDE for AitherOS, awnix & UprizeOS - wired to awrouter, Sovereign Fusion, and persistent agent sessions."
   },
   {
    "a30_sh_url": "https://a30.sh/tool/awcrowd",
@@ -9321,7 +9350,7 @@
    "kind": "stack",
    "price": "free",
    "ps_cmd": "irm a30.run/stack/the-daily-driver | iex",
-   "sh_cmd": "pip install install awnode",
+   "sh_cmd": "git clone --depth 1 https://github.com/Aitherium/awcode {src}/awcode",
    "sh_oneliner": "curl -fsSL a30.sh/stack/the-daily-driver | sh",
    "site": "https://index.aitherium.com/catalog/#stack:the-daily-driver",
    "slug": "stack/the-daily-driver",
@@ -9331,7 +9360,7 @@
     "free"
    ],
    "title": "The daily driver",
-   "what": "The daily driver: 5 parts that work together (awsh, awdk, awnode, awdesk ...)"
+   "what": "The daily driver: 6 parts that work together (awsh, awdk, awcode, awnode ...)"
   },
   {
    "a30_sh_url": "https://a30.sh/stack/the-front-door",
@@ -9697,5 +9726,5 @@
  "generated_by": "gen_a30_catalog",
  "index_url": "https://index.aitherium.com/catalog/",
  "schema": 1,
- "total": 358
+ "total": 359
 }
