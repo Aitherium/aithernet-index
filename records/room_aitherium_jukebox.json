@@ -35,8 +35,8 @@
     },
     "evidence": {
       "by": "shadowbroker",
-      "at": "2026-12-13",
-      "domain_age_unknown": "no registration date in RDAP",
+      "at": "2026-12-14",
+      "domain_age_days": 2115,
       "sanctions_hits": 0,
       "threat_level": "LOW"
     }
