@@ -9,8 +9,8 @@
   "pack": 66,
   "service": 17,
   "shop": 22,
-  "skill": 108,
-  "stack": 30,
+  "skill": 106,
+  "stack": 31,
   "tool": 90
  },
  "entries": [
@@ -6843,31 +6843,6 @@
    "what": "Provision any machine from one config file and a library of numbered PowerShell automation-scripts."
   },
   {
-   "a30_sh_url": "https://a30.sh/skill/antigravity-setup",
-   "a30_url": "https://a30.run/skill/antigravity-setup",
-   "aliases": [],
-   "category": "awskill",
-   "id": "skill:antigravity-setup",
-   "index_url": "https://index.aitherium.com/catalog/#skill:antigravity-setup",
-   "install_arg": "antigravity-setup",
-   "install_kind": "adk_skill",
-   "kind": "skill",
-   "price": "free",
-   "ps_cmd": "irm a30.run/skill/antigravity-setup | iex",
-   "sh_cmd": "adk skills install antigravity-setup",
-   "sh_oneliner": "curl -fsSL a30.sh/skill/antigravity-setup | sh",
-   "site": "https://index.aitherium.com/catalog/#skill:antigravity-setup",
-   "slug": "skill/antigravity-setup",
-   "source": "https://github.com/Aitherium/awskills/blob/main/skills/antigravity-setup.md",
-   "tags": [
-    "skill",
-    "awskill",
-    "free"
-   ],
-   "title": "antigravity-setup",
-   "what": "Install, audit, and toggle Google Antigravity 2.0 + CLI for AitherOS agents: run `adk antigravity setup` and `adk antigravity doctor`..."
-  },
-  {
    "a30_sh_url": "https://a30.sh/skill/awconnect",
    "a30_url": "https://a30.run/skill/awconnect",
    "aliases": [],
@@ -8268,31 +8243,6 @@
    "what": "Run a model no single box can hold, across every tier you own."
   },
   {
-   "a30_sh_url": "https://a30.sh/skill/pooling-deepseek-v4-flash",
-   "a30_url": "https://a30.run/skill/pooling-deepseek-v4-flash",
-   "aliases": [],
-   "category": "awskill",
-   "id": "skill:pooling-deepseek-v4-flash",
-   "index_url": "https://index.aitherium.com/catalog/#skill:pooling-deepseek-v4-flash",
-   "install_arg": "pooling-deepseek-v4-flash",
-   "install_kind": "adk_skill",
-   "kind": "skill",
-   "price": "free",
-   "ps_cmd": "irm a30.run/skill/pooling-deepseek-v4-flash | iex",
-   "sh_cmd": "adk skills install pooling-deepseek-v4-flash",
-   "sh_oneliner": "curl -fsSL a30.sh/skill/pooling-deepseek-v4-flash | sh",
-   "site": "https://index.aitherium.com/catalog/#skill:pooling-deepseek-v4-flash",
-   "slug": "skill/pooling-deepseek-v4-flash",
-   "source": "https://github.com/Aitherium/awskills/blob/main/skills/pooling-deepseek-v4-flash.md",
-   "tags": [
-    "skill",
-    "awskill",
-    "free"
-   ],
-   "title": "pooling-deepseek-v4-flash",
-   "what": "Run a 284B MoE on small consumer boxes."
-  },
-  {
    "a30_sh_url": "https://a30.sh/skill/prove-it-live",
    "a30_url": "https://a30.run/skill/prove-it-live",
    "aliases": [],
@@ -9036,6 +8986,30 @@
    "what": "Research you can check: 4 parts that work together (awresearch, awfind, awbrowse, awm)"
   },
   {
+   "a30_sh_url": "https://a30.sh/stack/community-forum",
+   "a30_url": "https://a30.run/stack/community-forum",
+   "aliases": [],
+   "category": "stack",
+   "id": "stack:community-forum",
+   "index_url": "https://index.aitherium.com/catalog/#stack:community-forum",
+   "install_arg": "community-forum",
+   "install_kind": "aither_add",
+   "kind": "stack",
+   "price": "free",
+   "ps_cmd": "irm a30.run/stack/community-forum | iex",
+   "sh_cmd": "pip install install awiam",
+   "sh_oneliner": "curl -fsSL a30.sh/stack/community-forum | sh",
+   "site": "https://index.aitherium.com/catalog/#stack:community-forum",
+   "slug": "stack/community-forum",
+   "source": "config/ecosystem.yaml#stacks",
+   "tags": [
+    "stack",
+    "free"
+   ],
+   "title": "Sovereign community forum",
+   "what": "Sovereign community forum"
+  },
+  {
    "a30_sh_url": "https://a30.sh/stack/creator-stack",
    "a30_url": "https://a30.run/stack/creator-stack",
    "aliases": [],
@@ -9608,7 +9582,7 @@
     "app",
     "free"
    ],
-   "title": "Awconnect browser extension",
+   "title": "awcopilot browser extension",
    "what": "The Chrome and Edge extension: page context and the overlay in your browser."
   },
   {
@@ -9759,5 +9733,5 @@
  "generated_by": "gen_a30_catalog",
  "index_url": "https://index.aitherium.com/catalog/",
  "schema": 1,
- "total": 360
+ "total": 359
 }
