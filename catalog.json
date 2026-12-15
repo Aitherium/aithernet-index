@@ -5,7 +5,7 @@
   "agent": 14,
   "app": 2,
   "integration": 5,
-  "launcher": 5,
+  "launcher": 6,
   "pack": 66,
   "service": 17,
   "shop": 22,
@@ -131,6 +131,39 @@
    ],
    "title": "AI Disk Prospector (awstorage)",
    "what": "Crawls your folders locally and flags safe bloat, duplicates, and stale important files -- read-only by default, auto-detects free local Ollama/Bonsai AI."
+  },
+  {
+   "a30_sh_url": "https://a30.sh/ws",
+   "a30_url": "https://a30.run/ws",
+   "aliases": [
+    "aitheros-ws"
+   ],
+   "category": "os",
+   "id": "launcher:ws",
+   "index_url": "https://index.aitherium.com/catalog/#launcher:ws",
+   "install_arg": "aitheros-ws",
+   "install_kind": "aitheros_ws",
+   "kind": "launcher",
+   "price": "free",
+   "ps_cmd": "irm a30.run/ws | iex",
+   "script": "",
+   "sh_cmd": "curl -fsSL https://a30.sh/ws | sh",
+   "sh_oneliner": "curl -fsSL a30.sh/ws | sh",
+   "site": "https://aitherium.io/",
+   "slug": "ws",
+   "source": "https://github.com/Aitherium/awdk",
+   "tags": [
+    "ws",
+    "aitheros-ws",
+    "aitheros",
+    "awnix",
+    "awdk",
+    "awsh",
+    "workstation",
+    "free"
+   ],
+   "title": "AitherOS WS \u2014 Free (Workstation)",
+   "what": "Install AitherOS WS Free: local-first workstation with awdk, Aither TUI (awsh), persistent local harness daemon, and awnix WSL2/ISO option \u2014 $0 forever."
   },
   {
    "a30_sh_url": "https://a30.sh/zero",
@@ -308,8 +341,8 @@
     "shop",
     "subscriptions"
    ],
-   "title": "Aitheros WS \u2014 Free",
-   "what": "Your local-first Aitheros WS workstation (awnix + awdk + awnode + Aionyn + openAW) \u2014 local inference with Ollama or vLLM, MCP server for IDEs, zero cost."
+   "title": "AitherOS WS \u2014 Free",
+   "what": "Your local-first AitherOS WS workstation (awnix + awdk + awnode + Aionyn + openAW) \u2014 local inference with Ollama or vLLM, MCP server for IDEs, zero cost."
   },
   {
    "a30_sh_url": "https://a30.sh/shop/commerce-starter-monthly",
@@ -584,7 +617,7 @@
     "shop"
    ],
    "title": "25 Days of Nixmas \u2014 Content Pack #1",
-   "what": "25 Days of Nixmas Content Pack #1 (Post-Quantum Sovereign Edition) from Eusyra Studio: awnix PQC/CNSA 2.0 security-by-design stickers, cosign bootc & greenboot badges, <=3h atomic OS-wide patch emblems, and Aitheros W..."
+   "what": "25 Days of Nixmas Content Pack #1 (Post-Quantum Sovereign Edition) from Eusyra Studio: awnix PQC/CNSA 2.0 security-by-design stickers, cosign bootc & greenboot badges, <=3h atomic OS-wide patch emblems, and AitherOS W..."
   },
   {
    "a30_sh_url": "https://a30.sh/shop/saga-lifetime",
@@ -9726,5 +9759,5 @@
  "generated_by": "gen_a30_catalog",
  "index_url": "https://index.aitherium.com/catalog/",
  "schema": 1,
- "total": 359
+ "total": 360
 }
