@@ -10,8 +10,8 @@
   "service": 17,
   "shop": 22,
   "skill": 106,
-  "stack": 31,
-  "tool": 90
+  "stack": 32,
+  "tool": 91
  },
  "entries": [
   {
@@ -3615,6 +3615,35 @@
    ],
    "title": "aitherkvcache",
    "what": "Near-optimal KV cache quantization for LLM inference - sub-byte compression."
+  },
+  {
+   "a30_sh_url": "https://a30.sh/tool/awact",
+   "a30_url": "https://a30.run/tool/awact",
+   "aliases": [
+    "awact",
+    "brick/awact"
+   ],
+   "category": "brick",
+   "id": "tool:awact",
+   "index_url": "https://index.aitherium.com/catalog/#tool:awact",
+   "install_arg": "awact",
+   "install_kind": "aither_add",
+   "kind": "tool",
+   "price": "free",
+   "ps_cmd": "irm a30.run/tool/awact | iex",
+   "sh_cmd": "git clone --depth 1 https://github.com/Aitherium/awact {src}/awact",
+   "sh_oneliner": "curl -fsSL a30.sh/tool/awact | sh",
+   "site": "https://github.com/Aitherium/awact",
+   "slug": "tool/awact",
+   "source": "https://github.com/Aitherium/awact",
+   "tags": [
+    "tool",
+    "brick",
+    "aw-world",
+    "free"
+   ],
+   "title": "awact",
+   "what": "Out-of-band GitHub Actions runner substrate for autonomous host watchdogs, cloud LLM triage swarms, and fail-closed remote recovery."
   },
   {
    "a30_sh_url": "https://a30.sh/tool/awask",
@@ -9178,6 +9207,30 @@
    "what": "The scheduler, open -- route, queue, clock"
   },
   {
+   "a30_sh_url": "https://a30.sh/stack/out-of-band-ops",
+   "a30_url": "https://a30.run/stack/out-of-band-ops",
+   "aliases": [],
+   "category": "stack",
+   "id": "stack:out-of-band-ops",
+   "index_url": "https://index.aitherium.com/catalog/#stack:out-of-band-ops",
+   "install_arg": "out-of-band-ops",
+   "install_kind": "aither_add",
+   "kind": "stack",
+   "price": "free",
+   "ps_cmd": "irm a30.run/stack/out-of-band-ops | iex",
+   "sh_cmd": "git clone --depth 1 https://github.com/Aitherium/awact {src}/awact",
+   "sh_oneliner": "curl -fsSL a30.sh/stack/out-of-band-ops | sh",
+   "site": "https://index.aitherium.com/catalog/#stack:out-of-band-ops",
+   "slug": "stack/out-of-band-ops",
+   "source": "config/ecosystem.yaml#stacks",
+   "tags": [
+    "stack",
+    "free"
+   ],
+   "title": "Out-of-Band Autonomous Recovery",
+   "what": "Out-of-Band Autonomous Recovery"
+  },
+  {
    "a30_sh_url": "https://a30.sh/stack/personal-agent-home",
    "a30_url": "https://a30.run/stack/personal-agent-home",
    "aliases": [],
@@ -9733,5 +9786,5 @@
  "generated_by": "gen_a30_catalog",
  "index_url": "https://index.aitherium.com/catalog/",
  "schema": 1,
- "total": 359
+ "total": 361
 }
