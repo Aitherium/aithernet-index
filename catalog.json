@@ -8,7 +8,7 @@
   "launcher": 6,
   "pack": 66,
   "service": 17,
-  "shop": 22,
+  "shop": 24,
   "skill": 106,
   "stack": 32,
   "tool": 91
@@ -568,6 +568,56 @@
    ],
    "title": "Deep Research Studio \u2014 Lifetime",
    "what": "A research assistant on your own computer: searches the web, reads the pages, cites every claim and hands back a Markdown, PDF or DOCX report. One payment, yours to keep."
+  },
+  {
+   "a30_sh_url": "https://a30.sh/shop/grokbot-concierge-setup",
+   "a30_url": "https://a30.run/shop/grokbot-concierge-setup",
+   "aliases": [],
+   "category": "services",
+   "id": "shop:grokbot-concierge-setup",
+   "index_url": "https://index.aitherium.com/catalog/#shop:grokbot-concierge-setup",
+   "install_arg": "https://shop.aitherium.com/products/grokbot-concierge-setup",
+   "install_kind": "shop",
+   "kind": "shop",
+   "price": "$149",
+   "ps_cmd": "irm a30.run/shop/grokbot-concierge-setup | iex",
+   "sh_cmd": "open https://shop.aitherium.com/products/grokbot-concierge-setup",
+   "sh_oneliner": "curl -fsSL a30.sh/shop/grokbot-concierge-setup | sh",
+   "site": "https://shop.aitherium.com/products/grokbot-concierge-setup",
+   "slug": "shop/grokbot-concierge-setup",
+   "source": "https://shop.aitherium.com/products/grokbot-concierge-setup",
+   "tags": [
+    "paid",
+    "services",
+    "shop"
+   ],
+   "title": "GrokBot Ops \u2014 Done-For-You Setup",
+   "what": "Includes the full AitherOS for GrokBot Power Pack plus a hands-on engineering session wiring custom X growth pipelines, lead intake, SalesCompel CRM tracking, and scheduled morning briefs directly inside your GrokBot..."
+  },
+  {
+   "a30_sh_url": "https://a30.sh/shop/grokbot-power-pack",
+   "a30_url": "https://a30.run/shop/grokbot-power-pack",
+   "aliases": [],
+   "category": "digital",
+   "id": "shop:grokbot-power-pack",
+   "index_url": "https://index.aitherium.com/catalog/#shop:grokbot-power-pack",
+   "install_arg": "https://shop.aitherium.com/products/grokbot-power-pack",
+   "install_kind": "shop",
+   "kind": "shop",
+   "price": "$29",
+   "ps_cmd": "irm a30.run/shop/grokbot-power-pack | iex",
+   "sh_cmd": "open https://shop.aitherium.com/products/grokbot-power-pack",
+   "sh_oneliner": "curl -fsSL a30.sh/shop/grokbot-power-pack | sh",
+   "site": "https://shop.aitherium.com/products/grokbot-power-pack",
+   "slug": "shop/grokbot-power-pack",
+   "source": "https://shop.aitherium.com/products/grokbot-power-pack",
+   "tags": [
+    "digital",
+    "paid",
+    "shop"
+   ],
+   "title": "AitherOS for GrokBot \u2014 Power Pack",
+   "what": "Install the full AitherOS agent workstation inside your GrokBot VM in 90 seconds with one pasted prompt. Unlocks awsh-tui with local terminal & file tools, persistent :8362 harness daemon + Xfce autostart across VM re..."
   },
   {
    "a30_sh_url": "https://a30.sh/shop/iris-pro-monthly",
@@ -9786,5 +9836,5 @@
  "generated_by": "gen_a30_catalog",
  "index_url": "https://index.aitherium.com/catalog/",
  "schema": 1,
- "total": 361
+ "total": 363
 }
