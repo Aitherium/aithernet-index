@@ -8,7 +8,7 @@
   "launcher": 6,
   "pack": 66,
   "service": 17,
-  "shop": 24,
+  "shop": 25,
   "skill": 106,
   "stack": 32,
   "tool": 91
@@ -668,6 +668,31 @@
    ],
    "title": "25 Days of Nixmas \u2014 Content Pack #1",
    "what": "25 Days of Nixmas Content Pack #1 (Post-Quantum Sovereign Edition) from Eusyra Studio: awnix PQC/CNSA 2.0 security-by-design stickers, cosign bootc & greenboot badges, <=3h atomic OS-wide patch emblems, and AitherOS W..."
+  },
+  {
+   "a30_sh_url": "https://a30.sh/shop/revengineers-shinobi-pack",
+   "a30_url": "https://a30.run/shop/revengineers-shinobi-pack",
+   "aliases": [],
+   "category": "digital",
+   "id": "shop:revengineers-shinobi-pack",
+   "index_url": "https://index.aitherium.com/catalog/#shop:revengineers-shinobi-pack",
+   "install_arg": "https://shop.aitherium.com/products/revengineers-shinobi-pack",
+   "install_kind": "shop",
+   "kind": "shop",
+   "price": "$2.99",
+   "ps_cmd": "irm a30.run/shop/revengineers-shinobi-pack | iex",
+   "sh_cmd": "open https://shop.aitherium.com/products/revengineers-shinobi-pack",
+   "sh_oneliner": "curl -fsSL a30.sh/shop/revengineers-shinobi-pack | sh",
+   "site": "https://shop.aitherium.com/products/revengineers-shinobi-pack",
+   "slug": "shop/revengineers-shinobi-pack",
+   "source": "https://shop.aitherium.com/products/revengineers-shinobi-pack",
+   "tags": [
+    "digital",
+    "paid",
+    "shop"
+   ],
+   "title": "REVENGineers \u00d7 Aitherium Shinobi \u2014 32 Emote & Sticker Pack",
+   "what": "Thirty-two original chibi shinobi Discord emoji, die-cut stickers, and server icons from Eusyra Studio featuring Aither, nineteen Aitherium main-roster characters as ninjas, and the REVENGineers Copy-Cat, Reverse Engi..."
   },
   {
    "a30_sh_url": "https://a30.sh/shop/saga-lifetime",
@@ -9836,5 +9861,5 @@
  "generated_by": "gen_a30_catalog",
  "index_url": "https://index.aitherium.com/catalog/",
  "schema": 1,
- "total": 363
+ "total": 364
 }
