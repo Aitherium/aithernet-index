@@ -136,6 +136,7 @@
    "a30_sh_url": "https://a30.sh/ws",
    "a30_url": "https://a30.run/ws",
    "aliases": [
+    "homeos",
     "aitheros-ws"
    ],
    "category": "os",
@@ -153,6 +154,7 @@
    "slug": "ws",
    "source": "https://github.com/Aitherium/awdk",
    "tags": [
+    "homeos",
     "ws",
     "aitheros-ws",
     "aitheros",
@@ -162,8 +164,8 @@
     "workstation",
     "free"
    ],
-   "title": "AitherOS WS \u2014 Free (Workstation)",
-   "what": "Install AitherOS WS Free: local-first workstation with awdk, Aither TUI (awsh), persistent local harness daemon, and awnix WSL2/ISO option \u2014 $0 forever."
+   "title": "HomeOS \u2014 Free (Local-First OS)",
+   "what": "Install HomeOS Free: local-first workstation with awdk, Aither TUI (awsh), persistent local harness daemon, and awnix WSL2/ISO option \u2014 $0 forever."
   },
   {
    "a30_sh_url": "https://a30.sh/zero",
@@ -441,8 +443,8 @@
     "shop",
     "subscriptions"
    ],
-   "title": "AitherOS WS \u2014 Free",
-   "what": "Your local-first AitherOS WS workstation (awnix + awdk + awnode + Aionyn + openAW) \u2014 local inference with Ollama or vLLM, MCP server for IDEs, zero cost."
+   "title": "HomeOS \u2014 Free",
+   "what": "Your local-first HomeOS workstation (awnix + awdk + awnode + Aionyn + openAW) \u2014 local inference with Ollama or vLLM, MCP server for IDEs, zero cost."
   },
   {
    "a30_sh_url": "https://a30.sh/shop/commerce-starter-monthly",
@@ -1042,7 +1044,7 @@
     "shop"
    ],
    "title": "25 Days of Nixmas \u2014 Content Pack #1",
-   "what": "25 Days of Nixmas Content Pack #1 (Post-Quantum Sovereign Edition) from Eusyra Studio: awnix PQC/CNSA 2.0 security-by-design stickers, cosign bootc & greenboot badges, <=3h atomic OS-wide patch emblems, and AitherOS W..."
+   "what": "25 Days of Nixmas Content Pack #1 (Post-Quantum Sovereign Edition) from Eusyra Studio: awnix PQC/CNSA 2.0 security-by-design stickers, cosign bootc & greenboot badges, <=3h atomic OS-wide patch emblems, and HomeOS Jan..."
   },
   {
    "a30_sh_url": "https://a30.sh/shop/opencopilot",
