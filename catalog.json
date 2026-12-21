@@ -8,7 +8,7 @@
   "launcher": 6,
   "pack": 66,
   "service": 17,
-  "shop": 44,
+  "shop": 45,
   "skill": 106,
   "stack": 32,
   "tool": 91
@@ -1295,6 +1295,31 @@
    ],
    "title": "World Studio Pro (BYO-Key API)",
    "what": "Scalable multi-tenant BYO-key API for autonomous Genie 4 world capture, studio asset turntables, trailer look-dev, and CPU 3D-pose to VRMA animation compilation on MediaForge. Bring your own Gemini API key; pay flat m..."
+  },
+  {
+   "a30_sh_url": "https://a30.sh/shop/year-one-sovereign-silicon",
+   "a30_url": "https://a30.run/shop/year-one-sovereign-silicon",
+   "aliases": [],
+   "category": "digital",
+   "id": "shop:year-one-sovereign-silicon",
+   "index_url": "https://index.aitherium.com/catalog/#shop:year-one-sovereign-silicon",
+   "install_arg": "https://shop.aitherium.com/products/year-one-sovereign-silicon",
+   "install_kind": "shop",
+   "kind": "shop",
+   "price": "$15",
+   "ps_cmd": "irm a30.run/shop/year-one-sovereign-silicon | iex",
+   "sh_cmd": "open https://shop.aitherium.com/products/year-one-sovereign-silicon",
+   "sh_oneliner": "curl -fsSL a30.sh/shop/year-one-sovereign-silicon | sh",
+   "site": "https://shop.aitherium.com/products/year-one-sovereign-silicon",
+   "slug": "shop/year-one-sovereign-silicon",
+   "source": "https://shop.aitherium.com/products/year-one-sovereign-silicon",
+   "tags": [
+    "digital",
+    "paid",
+    "shop"
+   ],
+   "title": "Sovereign AI Systems Engineering: Year One",
+   "what": "Distilled from 389 live engineering logs (Jan-Dec 2026) and verified across 224/224 automated canon gates. Includes the 102-page 7x10 print-ready PDF, reflowable EPUB 3, 15 vector diagrams, AitherSaga 51-node BookWorl..."
   },
   {
    "a30_sh_url": "https://a30.sh/service/aither-auto-ontology",
@@ -10338,5 +10363,5 @@
  "generated_by": "gen_a30_catalog",
  "index_url": "https://index.aitherium.com/catalog/",
  "schema": 1,
- "total": 383
+ "total": 384
 }
