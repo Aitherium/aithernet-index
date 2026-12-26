@@ -1,0 +1,36 @@
+{
+  "id": "microsite.sh",
+  "kind": "site",
+  "title": "microsite.sh · Itemized $1 AI Microsite Builder",
+  "url": "https://microsite.sh/",
+  "tags": [
+    "microsite",
+    "builder",
+    "a30",
+    "aitheros"
+  ],
+  "names": [
+    "microsite.aither"
+  ],
+  "route": {
+    "type": "web",
+    "target": "https://microsite.sh/"
+  },
+  "edges": [
+    {
+      "rel": "owned_by",
+      "to": "org_aitherium"
+    }
+  ],
+  "provenance": {
+    "added_by": "aither",
+    "sources": [
+      "https://microsite.sh/"
+    ],
+    "validated": {
+      "at": "2026-12-26",
+      "by": "aither",
+      "method": "http-200"
+    }
+  }
+}

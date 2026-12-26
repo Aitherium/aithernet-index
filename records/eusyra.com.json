@@ -1,0 +1,43 @@
+{
+  "id": "eusyra.com",
+  "kind": "site",
+  "title": "Iris × Eusyra Creator Studio",
+  "url": "https://eusyra.com/",
+  "tags": [
+    "eusyra",
+    "iris",
+    "studio",
+    "media",
+    "music-video",
+    "mcp"
+  ],
+  "names": [
+    "eusyra.aither"
+  ],
+  "route": {
+    "type": "web",
+    "target": "https://eusyra.com/"
+  },
+  "edges": [
+    {
+      "rel": "owned_by",
+      "to": "org_aitherium"
+    },
+    {
+      "rel": "part_of",
+      "to": "studio.aitherium.com"
+    }
+  ],
+  "provenance": {
+    "added_by": "aither",
+    "sources": [
+      "https://eusyra.com/",
+      "https://eusyra.com/.well-known/mcp.json"
+    ],
+    "validated": {
+      "at": "2026-12-26",
+      "by": "aither",
+      "method": "http-200"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "studio.aitherium.com",
+  "kind": "site",
+  "title": "Aitherium Studio · Aither Spaces",
+  "url": "https://studio.aitherium.com/",
+  "tags": [
+    "studio",
+    "spaces",
+    "aitheros",
+    "agents"
+  ],
+  "names": [
+    "studio.aither"
+  ],
+  "route": {
+    "type": "web",
+    "target": "https://studio.aitherium.com/"
+  },
+  "edges": [
+    {
+      "rel": "owned_by",
+      "to": "org_aitherium"
+    }
+  ],
+  "provenance": {
+    "added_by": "aither",
+    "sources": [
+      "https://studio.aitherium.com/"
+    ],
+    "validated": {
+      "at": "2026-12-26",
+      "by": "aither",
+      "method": "http-200"
+    }
+  }
+}
