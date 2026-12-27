@@ -117,6 +117,13 @@
       "media_sha": "708b6750e43358dd770763c3a5a953ecff705ffb9e84f5cd3548aaf36f0f492c",
       "at": "2026-12-26",
       "artifact": "well-known"
+    },
+    "evidence": {
+      "by": "shadowbroker",
+      "at": "2026-12-27",
+      "domain_age_unknown": "no registration date in RDAP",
+      "sanctions_hits": 0,
+      "threat_level": "LOW"
     }
   }
 }
