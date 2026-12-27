@@ -1,7 +1,7 @@
 {
   "id": "studio.aitherium.com",
   "kind": "site",
-  "title": "Aitherium Studio · Aither Spaces",
+  "title": "Aitherium Studio \u00b7 Aither Spaces",
   "url": "https://studio.aitherium.com/",
   "tags": [
     "studio",
@@ -31,6 +31,13 @@
       "at": "2026-12-26",
       "by": "aither",
       "method": "http-200"
+    },
+    "evidence": {
+      "by": "shadowbroker",
+      "at": "2026-12-27",
+      "domain_age_days": 2128,
+      "sanctions_hits": 0,
+      "threat_level": "LOW"
     }
   }
 }
