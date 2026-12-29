@@ -431,6 +431,18 @@ def _page(records: list, sha: str, health: "dict | None" = None) -> str:
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AitherNet Index</title>
+<meta name="description" content="Public searchable AitherNet directory of verified services, agents, tools, skills, shop SKUs, and live *.a30.run production receipts.">
+<link rel="canonical" href="https://index.aitherium.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AitherNet Index">
+<meta property="og:url" content="https://index.aitherium.com/">
+<meta property="og:title" content="AitherNet Index — Sovereign Directory, Catalog &amp; Receipts">
+<meta property="og:description" content="Public searchable AitherNet directory of verified services, agents, tools, skills, shop SKUs, and live *.a30.run production receipts.">
+<meta property="og:image" content="https://blog.aitherium.com/blog-covers/_default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AitherNet Index — Sovereign Directory, Catalog &amp; Receipts">
+<meta name="twitter:description" content="Public searchable AitherNet directory of verified services, agents, tools, skills, shop SKUs, and live *.a30.run production receipts.">
+<meta name="twitter:image" content="https://blog.aitherium.com/blog-covers/_default.png">
 <link rel="search" type="application/opensearchdescription+xml" title="AitherNet"
  href="/opensearch.xml">
 <style>
