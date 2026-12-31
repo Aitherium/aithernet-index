@@ -8,7 +8,7 @@ version = "0.3.0"
 description = "Resolve .aither keywords and read the AitherNet Index (index.aitherium.com)"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "LicenseRef-MITNC-1.0"}
+license = {text = "MIT"}
 authors = [{name = "Aitherium"}]
 
 [project.optional-dependencies]
@@ -17,6 +17,8 @@ mcp = ["mcp>=1.2"]
 [project.urls]
 Homepage = "https://index.aitherium.com"
 Source = "https://github.com/Aitherium/aithernet-index"
+Documentation = "https://aitherium.github.io/awindex/"
+Issues = "https://github.com/Aitherium/aithernet-index/issues"
 
 [project.scripts]
 awindex = "awindex.cli:main"

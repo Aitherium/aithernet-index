@@ -29,15 +29,21 @@ BASE = "https://index.aitherium.com"
 UA = f"awindex/{__version__}"
 
 
+class IndexUnavailableError(RuntimeError):
+    """Raised when the remote or local index cannot be read."""
+
+
 def _fetch(path: str) -> Optional[dict]:
     req = urllib.request.Request(BASE + path, headers={"User-Agent": UA})
     try:
-        with urllib.request.urlopen(req, timeout=15) as resp:  # noqa: S310 (fixed https base)
+        with urllib.request.urlopen(req, timeout=15) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
             return None
-        raise
+        raise IndexUnavailableError(f"index HTTP {exc.code} for {path}") from exc
+    except (urllib.error.URLError, OSError, ValueError) as exc:
+        raise IndexUnavailableError(f"could not reach index ({exc})") from exc
 
 
 def _local(root: Optional[Path]) -> Optional[netindex.Index]:
@@ -50,24 +56,40 @@ def _local(root: Optional[Path]) -> Optional[netindex.Index]:
 
 
 def _record_dict(r: netindex.Record) -> dict:
-    return {"id": r.id, "kind": r.kind, "title": r.title, "url": r.url, "tags": r.tags,
-            "names": r.names, "route": r.route, "edges": r.edges,
-            "validated": r.provenance.get("validated", {}),
-            "trust": netindex.TIERS[netindex.trust(r)]}
+    prov = r.provenance if isinstance(r.provenance, dict) else {}
+    out = {
+        "id": r.id,
+        "kind": r.kind,
+        "title": r.title,
+        "url": r.url,
+        "tags": r.tags,
+        "names": r.names,
+        "route": r.route,
+        "edges": r.edges,
+        "validated": prov.get("validated", {}) if isinstance(prov.get("validated"), dict) else {},
+        "provenance": prov,
+        "trust": netindex.TIERS[netindex.trust(r)],
+    }
+    if r.listing:
+        out["listing"] = r.listing
+    if r.download:
+        out["download"] = r.download
+    return out
 
 
 def cmd_resolve(name: str, idx: Optional[netindex.Index]) -> int:
-    name = name.strip().lower().rstrip(".")
-    if not name.endswith(netindex.NAME_SUFFIX):
-        name += netindex.NAME_SUFFIX
+    norm = netindex.normalize_name(name)
+    if norm is None:
+        print(f"NXDOMAIN {name!r} (invalid .aither name)")
+        return 1
     if idx is not None:
-        hit = idx.resolve(name)
+        hit = idx.resolve(norm)
         if hit:
             hit["trust"] = netindex.TIERS[netindex.trust(idx.records[hit["id"]])]
     else:
-        hit = _fetch(f"/n/{name}.json")
+        hit = _fetch(f"/n/{norm}.json")
     if not hit:
-        print(f"NXDOMAIN {name}")
+        print(f"NXDOMAIN {norm}")
         return 1
     print(json.dumps(hit, indent=2))
     return 0
@@ -80,18 +102,34 @@ def _all(idx: Optional[netindex.Index]) -> list:
     return data.get("records", [])
 
 
-def cmd_search(query: str, idx: Optional[netindex.Index], limit: int) -> int:
-    toks = [t for t in query.lower().split() if t]
+def _search_rows(rows: list, query: str, limit: int) -> list:
+    toks = [t for t in (query or "").lower().split() if t]
+    if not toks or limit <= 0:
+        return []
     scored = []
-    for r in _all(idx):
-        hay = " ".join([r["id"], r["title"], *r.get("tags", []), *r.get("names", [])]).lower()
+    for r in rows:
+        listing = r.get("listing") if isinstance(r.get("listing"), dict) else {}
+        hay = " ".join([
+            str(r.get("id") or ""),
+            str(r.get("title") or ""),
+            *(str(t) for t in r.get("tags", [])),
+            *(str(n) for n in r.get("names", [])),
+            str(listing.get("description") or ""),
+            str(listing.get("category") or ""),
+        ]).lower()
         s = sum(1 for t in toks if t in hay)
         if s:
-            scored.append((-s, r["id"], r))
-    scored.sort(key=lambda x: (x[0], x[1]))
-    for _, _, r in scored[:limit]:
+            tier_rank = netindex.TIER_ORDER.get(str(r.get("trust") or ""), 0)
+            scored.append((-s, -tier_rank, str(r.get("id") or ""), r))
+    scored.sort(key=lambda x: (x[0], x[1], x[2]))
+    return [r for _, _, _, r in scored[:limit]]
+
+
+def cmd_search(query: str, idx: Optional[netindex.Index], limit: int) -> int:
+    hits = _search_rows(_all(idx), query, limit)
+    for r in hits:
         print(f"{r['trust']:<13} {r['kind']:<8} {r['title']}  {r.get('url', '')}")
-    return 0 if scored else 1
+    return 0 if hits else 1
 
 
 def cmd_show(rid: str, idx: Optional[netindex.Index]) -> int:
@@ -101,6 +139,37 @@ def cmd_show(rid: str, idx: Optional[netindex.Index]) -> int:
             return 0
     print(f"not indexed: {rid}")
     return 1
+
+
+def _neighbours_from_rows(rows: list, rid: str) -> Optional[list[dict]]:
+    if not any(r.get("id") == rid for r in rows):
+        return None
+    out: list[dict] = []
+    for r in rows:
+        for e in r.get("edges") or []:
+            if not isinstance(e, dict):
+                continue
+            if r.get("id") == rid:
+                out.append({"direction": "out", "rel": e.get("rel", ""), "id": e.get("to", "")})
+            elif e.get("to") == rid:
+                out.append({"direction": "in", "rel": e.get("rel", ""), "id": r.get("id", "")})
+    return out
+
+
+def cmd_neighbours(rid: str, idx: Optional[netindex.Index]) -> int:
+    if idx is not None:
+        if rid not in idx.records:
+            print(f"not indexed: {rid}")
+            return 1
+        edges = [{"direction": d, "rel": rel, "id": other}
+                 for d, rel, other in idx.neighbours(rid)]
+    else:
+        edges = _neighbours_from_rows(_all(None), rid)
+        if edges is None:
+            print(f"not indexed: {rid}")
+            return 1
+    print(json.dumps({"id": rid, "neighbours": edges}, indent=2))
+    return 0
 
 
 def cmd_check(root: Optional[Path]) -> int:
@@ -130,6 +199,7 @@ def self_test() -> int:
     checks = {
         "resolve hit": idx.resolve("a.aither") is not None,
         "resolve miss": idx.resolve("zz.aither") is None,
+        "name rejects traversal": netindex.normalize_name("../secret") is None,
         "trust reachable": netindex.TIERS[netindex.trust(good)] == "reachable",
         "search": [r.id for r in idx.search("alpha")] == ["a"],
     }
@@ -145,12 +215,18 @@ def main(argv: Optional[list] = None) -> int:
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--version", action="version", version=f"awindex {__version__}")
     sub = ap.add_subparsers(dest="cmd")
-    sub.add_parser("resolve").add_argument("name")
-    s = sub.add_parser("search")
+    p_res = sub.add_parser(
+        "resolve", help="resolve an .aither keyword to its route and trust tier"
+    )
+    p_res.add_argument("name")
+    s = sub.add_parser("search", help="search indexed entries by words")
     s.add_argument("query")
     s.add_argument("--limit", type=int, default=20)
-    sub.add_parser("show").add_argument("id")
-    sub.add_parser("check")
+    p_show = sub.add_parser("show", help="show one record with full provenance and evidence")
+    p_show.add_argument("id")
+    p_nb = sub.add_parser("neighbours", help="walk inbound and outbound edges touching a record")
+    p_nb.add_argument("id")
+    sub.add_parser("check", help="validate a local records/ checkout")
     sub.add_parser("mcp", help="serve the index to MCP agents over stdio")
     a = ap.parse_args(argv)
     if a.self_test:
@@ -160,13 +236,28 @@ def main(argv: Optional[list] = None) -> int:
     if a.cmd == "mcp":
         from .mcp_server import main as mcp_main
         return mcp_main(a.root, a.web)
-    idx = None if a.web else _local(a.root)
-    if a.cmd == "resolve":
-        return cmd_resolve(a.name, idx)
-    if a.cmd == "search":
-        return cmd_search(a.query, idx, a.limit)
-    if a.cmd == "show":
-        return cmd_show(a.id, idx)
+    if a.cmd is None:
+        ap.print_help()
+        return 2
+    if a.root is not None and not a.web:
+        idx = _local(a.root)
+        if idx is None:
+            print(f"could not judge: no records under {a.root}", file=sys.stderr)
+            return 2
+    else:
+        idx = None if a.web else _local(None)
+    try:
+        if a.cmd == "resolve":
+            return cmd_resolve(a.name, idx)
+        if a.cmd == "search":
+            return cmd_search(a.query, idx, a.limit)
+        if a.cmd == "show":
+            return cmd_show(a.id, idx)
+        if a.cmd == "neighbours":
+            return cmd_neighbours(a.id, idx)
+    except IndexUnavailableError as exc:
+        print(f"could not judge: {exc}", file=sys.stderr)
+        return 2
     ap.print_help()
     return 2
 

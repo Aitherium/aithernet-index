@@ -38,20 +38,44 @@ DEFAULT_ROOT = Path(os.environ.get("AWINDEX_ROOT")
 # app / model / artifact = a download behind an a30.link short link: its facts live in
 # ``download`` (slug, short, target, sha256), validated by NI011.
 KINDS = {"site", "service", "org", "gate", "world", "dataset",
-         "garden", "room", "space", "business", "app", "model", "artifact", "receipt"}
+         "garden", "room", "space", "business", "app", "model", "artifact"}
 DOWNLOAD_KEYS = {"slug", "short", "target", "sha256", "asset"}
 SHORT_PREFIX = "https://a30.link/"
 _SHA256 = re.compile("^[0-9a-f]{64}$")
 ROUTE_TYPES = {"web", "aithernet", "relay-gate", "world", "relay-room", "space"}
 EDGE_RELS = {"owned_by", "links_to", "mirrors", "part_of", "bridges", "about", "alternative_to"}
 NAME_SUFFIX = ".aither"
+NAME_RE = re.compile(
+    r"^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.aither$"
+)
+SLUG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def normalize_name(name: str) -> Optional[str]:
+    """Normalise an .aither keyword or return None when invalid/unsafe.
+
+    Prevents empty labels (`.aither`), path traversal (`../`), slashes, query
+    fragments, or whitespace from ever reaching local lookups or HTTPS paths.
+    """
+    if not isinstance(name, str):
+        return None
+    norm = name.strip().lower().rstrip(".")
+    if not norm:
+        return None
+    if not norm.endswith(NAME_SUFFIX):
+        norm += NAME_SUFFIX
+    if not NAME_RE.match(norm):
+        return None
+    return norm
+
 
 # listing: the facts a business wants found. Every field optional and capped (NI010).
 LISTING_TEXT = {"description": 500, "category": 60, "address": 200, "area_served": 120,
                 "phone": 40, "email": 120}
 LISTING_KEYS = set(LISTING_TEXT) | {"hours", "same_as", "geo"}
 _DAY = "(Mo|Tu|We|Th|Fr|Sa|Su)"
-_HHMM = "([01][0-9]|2[0-4]):[0-5][0-9]"
+_HHMM = "(?:(?:[01][0-9]|2[0-3]):[0-5][0-9]|24:00)"
 # schema.org openingHours, e.g. "Mo-Fr 09:00-17:00" or "Sa,Su 10:00-14:00"
 HOURS_RE = re.compile(f"^{_DAY}([-,]{_DAY})* {_HHMM}-{_HHMM}$")
 PHONE_RE = re.compile("^[+]?[0-9][0-9 ()./-]{4,38}$")
@@ -85,26 +109,41 @@ class Record:
     path: Optional[Path] = None
 
 
-def _parse(path: Path, raw: dict) -> Record:
+def _as_list(raw: dict, key: str) -> list:
+    v = raw.get(key)
+    if v is None:
+        return []
+    return list(v) if isinstance(v, list) else ["_invalid"]
+
+
+def _as_dict(raw: dict, key: str) -> dict:
+    v = raw.get(key)
+    if v is None:
+        return {}
+    return dict(v) if isinstance(v, dict) else {"_invalid": True}
+
+
+def _parse(path: Optional[Path], raw: dict) -> Record:
+    if not isinstance(raw, dict):
+        raise TypeError("record must be a JSON object")
     return Record(
-        id=raw.get("id", ""),
-        kind=raw.get("kind", ""),
-        title=raw.get("title", ""),
-        url=raw.get("url", ""),
-        tags=list(raw.get("tags") or []),
-        names=list(raw.get("names") or []),
-        route=dict(raw.get("route") or {}),
-        edges=list(raw.get("edges") or []),
-        provenance=dict(raw.get("provenance") or {}),
-        listing=raw["listing"] if isinstance(raw.get("listing"), dict) else (
-            {"_invalid": True} if raw.get("listing") is not None else {}),
-        download=raw["download"] if isinstance(raw.get("download"), dict) else (
-            {"_invalid": True} if raw.get("download") is not None else {}),
+        id=raw["id"] if isinstance(raw.get("id"), str) else "",
+        kind=raw["kind"] if isinstance(raw.get("kind"), str) else "",
+        title=raw["title"] if isinstance(raw.get("title"), str) else "",
+        url=raw["url"] if isinstance(raw.get("url"), str) else (
+            "_invalid" if raw.get("url") is not None else ""),
+        tags=list(raw["tags"]) if isinstance(raw.get("tags"), list) else [],
+        names=_as_list(raw, "names"),
+        route=_as_dict(raw, "route"),
+        edges=_as_list(raw, "edges"),
+        provenance=_as_dict(raw, "provenance"),
+        listing=_as_dict(raw, "listing"),
+        download=_as_dict(raw, "download"),
         path=path,
     )
 
 
-def load(root: Path = DEFAULT_ROOT) -> "tuple[list[Record], list[Finding]]":
+def load(root: Path = DEFAULT_ROOT) -> tuple[list[Record], list[Finding]]:
     """Load every record. Unreadable JSON is a finding, not an exception."""
     records: list = []
     findings: list = []
@@ -117,11 +156,14 @@ def load(root: Path = DEFAULT_ROOT) -> "tuple[list[Record], list[Finding]]":
         if not isinstance(raw, dict):
             findings.append(Finding("NI000", path.name, "top level is not an object"))
             continue
-        records.append(_parse(path, raw))
+        try:
+            records.append(_parse(path, raw))
+        except (TypeError, ValueError) as exc:
+            findings.append(Finding("NI000", path.name, f"malformed record: {exc}"))
     return records, findings
 
 
-def validate(records: Iterable[Record], today: Optional[_dt.date] = None) -> "list[Finding]":
+def validate(records: Iterable[Record], today: Optional[_dt.date] = None) -> list[Finding]:
     """Every rule the index must hold. Empty list = clean."""
     today = today or _dt.date.today()
     recs = list(records)
@@ -144,44 +186,67 @@ def validate(records: Iterable[Record], today: Optional[_dt.date] = None) -> "li
         if r.url and not r.url.startswith("https://"):
             out.append(Finding("NI007", rid, "url must be https://"))
         for n in r.names:
-            if not isinstance(n, str) or not n.endswith(NAME_SUFFIX) or n != n.lower():
-                msg = f"name {n!r} must be lowercase and end in {NAME_SUFFIX}"
+            if not isinstance(n, str) or not NAME_RE.match(n):
+                msg = (f"name {n!r} must be a valid lowercase hostname ending in "
+                       f"{NAME_SUFFIX}")
                 out.append(Finding("NI005", rid, msg))
-            if n in names:
-                out.append(Finding("NI003", rid, f"name {n!r} already claimed by {names[n]}"))
-            names.setdefault(n, rid)
+            if isinstance(n, str):
+                if n in names:
+                    out.append(Finding("NI003", rid, f"name {n!r} already claimed by {names[n]}"))
+                names.setdefault(n, rid)
         if r.names:
-            rtype = r.route.get("type")
-            if rtype not in ROUTE_TYPES or not r.route.get("target"):
+            route = r.route if isinstance(r.route, dict) and not r.route.get("_invalid") else {}
+            rtype = route.get("type")
+            if rtype not in ROUTE_TYPES or not route.get("target"):
                 msg = f"a named record needs route.type in {sorted(ROUTE_TYPES)} and route.target"
                 out.append(Finding("NI006", rid, msg))
-            elif rtype == "web" and not str(r.route["target"]).startswith("https://"):
+            elif rtype == "web" and not str(route["target"]).startswith("https://"):
                 out.append(Finding("NI007", rid, "web route target must be https://"))
         for e in r.edges:
-            rel, to = (e or {}).get("rel"), (e or {}).get("to")
+            if not isinstance(e, dict):
+                out.append(Finding("NI004", rid, f"edge {e!r} must be an object"))
+                continue
+            rel, to = e.get("rel"), e.get("to")
             if rel not in EDGE_RELS:
                 out.append(Finding("NI004", rid, f"edge rel {rel!r} not in {sorted(EDGE_RELS)}"))
             if to not in ids:
                 out.append(Finding("NI004", rid, f"edge to unknown record {to!r}"))
-        prov = r.provenance
-        val = prov.get("validated") or {}
+        prov = (
+            r.provenance
+            if isinstance(r.provenance, dict) and not r.provenance.get("_invalid")
+            else {}
+        )
+        raw_val = prov.get("validated")
+        val = raw_val if isinstance(raw_val, dict) else {}
         if not prov.get("added_by") or not prov.get("sources"):
             msg = "provenance.added_by and provenance.sources are required"
             out.append(Finding("NI008", rid, msg))
         if not val.get("at") or not val.get("by") or not val.get("method"):
             out.append(Finding("NI008", rid, "provenance.validated needs at, by, method"))
         else:
-            try:
-                when = _dt.date.fromisoformat(str(val["at"]))
-            except ValueError:
+            at_str = str(val["at"])
+            if not _DATE_RE.match(at_str):
                 out.append(Finding("NI008", rid, f"validated.at {val['at']!r} is not YYYY-MM-DD"))
             else:
-                if when > today:
-                    out.append(Finding("NI008", rid, f"validated.at {when} is in the future"))
+                try:
+                    when = _dt.date.fromisoformat(at_str)
+                except ValueError:
+                    msg = f"validated.at {val['at']!r} is not YYYY-MM-DD"
+                    out.append(Finding("NI008", rid, msg))
+                else:
+                    if when > today:
+                        out.append(Finding("NI008", rid, f"validated.at {when} is in the future"))
         seen = set()
-        for v in prov.get("vouches") or []:
-            who = (v or {}).get("by")
-            if not who or not (v or {}).get("at"):
+        raw_vouches = prov.get("vouches")
+        if raw_vouches is not None and not isinstance(raw_vouches, list):
+            out.append(Finding("NI009", rid, "provenance.vouches must be a list"))
+            raw_vouches = []
+        for v in raw_vouches or []:
+            if not isinstance(v, dict):
+                out.append(Finding("NI009", rid, "a vouch must be an object with by and at"))
+                continue
+            who = v.get("by")
+            if not who or not v.get("at"):
                 out.append(Finding("NI009", rid, "a vouch needs by and at"))
             elif who == prov.get("added_by"):
                 out.append(Finding("NI009", rid, f"{who} cannot vouch for their own submission"))
@@ -193,7 +258,7 @@ def validate(records: Iterable[Record], today: Optional[_dt.date] = None) -> "li
     return out
 
 
-def download_findings(rid: str, download: dict) -> "list[Finding]":
+def download_findings(rid: str, download: dict) -> list[Finding]:
     """NI011: a download names its a30.link short link, an https target, a real sha256."""
     if not download:
         return []
@@ -203,7 +268,8 @@ def download_findings(rid: str, download: dict) -> "list[Finding]":
     for k in sorted(set(download) - DOWNLOAD_KEYS):
         out.append(Finding("NI011", rid, f"unknown download field {k!r}"))
     slug, short = download.get("slug"), download.get("short")
-    if not isinstance(slug, str) or not slug or short != SHORT_PREFIX + str(slug):
+    if (not isinstance(slug, str) or not slug or ".." in slug
+            or not SLUG_RE.match(slug) or short != SHORT_PREFIX + slug):
         out.append(Finding("NI011", rid, f"download.short must be {SHORT_PREFIX}<slug>"))
     if not str(download.get("target") or "").startswith("https://"):
         out.append(Finding("NI011", rid, "download.target must be an https url"))
@@ -213,7 +279,7 @@ def download_findings(rid: str, download: dict) -> "list[Finding]":
     return out
 
 
-def listing_findings(rid: str, kind: str, url: str, listing: dict) -> "list[Finding]":
+def listing_findings(rid: str, kind: str, url: str, listing: dict) -> list[Finding]:
     """NI010: a listing holds only known, capped, well-formed facts."""
     out: list = []
     if kind == "business" and not url:
@@ -263,6 +329,7 @@ def listing_findings(rid: str, kind: str, url: str, listing: dict) -> "list[Find
 # Trust is COMPUTED from evidence in the record, never typed in by a contributor.
 # A submitter can claim anything; only these facts move an entry up a tier.
 TIERS = {0: "submitted", 1: "reachable", 2: "owner-proven", 3: "vouched"}
+TIER_ORDER = {name: rank for rank, name in TIERS.items()}
 _REACH_METHODS = {"http-200"}
 _OWNER_METHODS = {"well-known", "owner-asserted"}
 
@@ -271,22 +338,30 @@ def trust(r: Record) -> int:
     """0 submitted · 1 reachable (bot fetched it) · 2 owner-proven (the site serves
     /.well-known/aithernet.json naming this id) · 3 vouched (reachable or better AND
     at least two distinct people other than the submitter vouched)."""
-    method = (r.provenance.get("validated") or {}).get("method", "")
+    prov = r.provenance if isinstance(r.provenance, dict) else {}
+    val = prov.get("validated")
+    method = val.get("method", "") if isinstance(val, dict) else ""
     tier = 2 if method in _OWNER_METHODS else 1 if method in _REACH_METHODS else 0
-    vouchers = {v.get("by") for v in r.provenance.get("vouches") or [] if v.get("by")}
-    vouchers.discard(r.provenance.get("added_by"))
+    raw_vouches = prov.get("vouches")
+    vouches = raw_vouches if isinstance(raw_vouches, list) else []
+    vouchers = {v.get("by") for v in vouches if isinstance(v, dict) and v.get("by")}
+    vouchers.discard(prov.get("added_by"))
     if tier >= 1 and len(vouchers) >= 2:
         tier = 3
     # OSINT evidence (ShadowBroker: provenance.evidence) can only LOWER trust: a
     # sanctions hit or a HIGH/CRITICAL threat level is tier 0, and a domain younger
     # than 30 days never rises above `reachable`. A shared host carries no verdict.
-    ev = r.provenance.get("evidence") or {}
+    raw_ev = prov.get("evidence")
+    ev = raw_ev if isinstance(raw_ev, dict) else {}
     if not ev.get("shared_host"):
         threat = str(ev.get("threat_level", "")).upper()
-        if ev.get("sanctions_hits", 0) > 0 or threat in ("HIGH", "CRITICAL"):
+        sanctions = ev.get("sanctions_hits", 0)
+        has_sanctions = (isinstance(sanctions, (int, float))
+                         and not isinstance(sanctions, bool) and sanctions > 0)
+        if has_sanctions or threat in ("HIGH", "CRITICAL"):
             return 0
         age = ev.get("domain_age_days")
-        if isinstance(age, (int, float)) and age < 30:
+        if isinstance(age, (int, float)) and not isinstance(age, bool) and age < 30:
             tier = min(tier, 1)
     return tier
 
@@ -296,40 +371,50 @@ class Index:
 
     def __init__(self, records: Iterable[Record]):
         self.records = {r.id: r for r in records}
-        self.names = {n: r.id for r in self.records.values() for n in r.names}
+        self.names = {n: r.id for r in self.records.values() for n in r.names if isinstance(n, str)}
 
     @classmethod
-    def from_root(cls, root: Path = DEFAULT_ROOT) -> "Index":
+    def from_root(cls, root: Path = DEFAULT_ROOT) -> Index:
         recs, _ = load(root)
         return cls(recs)
 
     def resolve(self, name: str) -> Optional[dict]:
         """The AitherNet DNS seam. None = NXDOMAIN; never a guess."""
-        rid = self.names.get(name.strip().lower().rstrip("."))
+        if not isinstance(name, str):
+            return None
+        norm = name.strip().lower().rstrip(".")
+        rid = self.names.get(norm)
         if rid is None:
             return None
         r = self.records[rid]
-        return {"name": name, "id": r.id, "kind": r.kind, **r.route}
+        return {**r.route, "name": norm, "id": r.id, "kind": r.kind}
 
-    def neighbours(self, rid: str) -> "list[tuple[str, str, str]]":
+    def neighbours(self, rid: str) -> list[tuple[str, str, str]]:
         """(direction, rel, other_id) for every edge touching ``rid``."""
         out = []
         for r in self.records.values():
             for e in r.edges:
+                if not isinstance(e, dict):
+                    continue
                 if r.id == rid:
                     out.append(("out", e.get("rel", ""), e.get("to", "")))
                 elif e.get("to") == rid:
                     out.append(("in", e.get("rel", ""), r.id))
         return out
 
-    def search(self, query: str, limit: int = 10) -> "list[Record]":
-        """Plain token match over id/title/tags; the AitherSearch provider seam."""
-        toks = [t for t in query.lower().split() if t]
+    def search(self, query: str, limit: int = 10) -> list[Record]:
+        """Plain token match over id/title/tags/names/listing; ties prefer higher trust."""
+        toks = [t for t in (query or "").lower().split() if t]
+        if not toks or limit <= 0:
+            return []
         scored = []
         for r in self.records.values():
-            hay = " ".join([r.id, r.title, *r.tags, *r.names]).lower()
+            listing = r.listing if isinstance(r.listing, dict) else {}
+            extra = [str(listing.get("description") or ""), str(listing.get("category") or "")]
+            hay = " ".join([r.id, r.title, *(str(t) for t in r.tags),
+                            *(str(n) for n in r.names), *extra]).lower()
             s = sum(1 for t in toks if t in hay)
             if s:
-                scored.append((s, r.id, r))
-        scored.sort(key=lambda x: (-x[0], x[1]))
-        return [r for _, _, r in scored[:limit]]
+                scored.append((-s, -trust(r), r.id, r))
+        scored.sort(key=lambda x: (x[0], x[1], x[2]))
+        return [r for _, _, _, r in scored[:limit]]

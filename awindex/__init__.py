@@ -2,6 +2,15 @@
 
 __version__ = "0.3.0"
 
-from .netindex import TIERS, Index, Record, load, trust, validate  # noqa: E402
+from .netindex import TIERS, Index, Record, load, normalize_name, trust, validate
 
-__all__ = ["TIERS", "Index", "Record", "load", "trust", "validate", "__version__"]
+__all__ = [
+    "TIERS",
+    "Index",
+    "Record",
+    "__version__",
+    "load",
+    "normalize_name",
+    "trust",
+    "validate",
+]

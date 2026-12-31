@@ -35,43 +35,55 @@ class Tools:
     """The tool bodies, plain functions so they are testable without the MCP SDK."""
 
     def __init__(self, root: Optional[Path] = None, web: bool = False):
-        self._idx = None if web else cli._local(root)
+        if web:
+            self._idx = None
+        elif root is not None:
+            self._idx = cli._local(root) or netindex.Index([])
+        else:
+            self._idx = cli._local(None)
 
     def _rows(self) -> list:
         return cli._all(self._idx)
 
     def resolve(self, name: str) -> dict:
-        name = (name or "").strip().lower().rstrip(".")
-        if not name.endswith(netindex.NAME_SUFFIX):
-            name += netindex.NAME_SUFFIX
+        norm = netindex.normalize_name(name or "")
+        if norm is None:
+            return {"name": (name or "").strip(), "found": False, "error": "invalid .aither name"}
         if self._idx is not None:
-            hit = self._idx.resolve(name)
+            hit = self._idx.resolve(norm)
             if hit:
                 hit["trust"] = netindex.TIERS[netindex.trust(self._idx.records[hit["id"]])]
         else:
-            hit = cli._fetch(f"/n/{name}.json")
-        return hit or {"name": name, "found": False}
+            hit = cli._fetch(f"/n/{norm}.json")
+        return hit or {"name": norm, "found": False}
 
     def search(self, query: str, limit: int = 10) -> list:
         query = (query or "")[:_MAX_QUERY]
-        toks = [t for t in query.lower().split() if t]
-        limit = max(1, min(int(limit), 50))
-        scored = []
-        for r in self._rows():
-            hay = " ".join([r["id"], r["title"], *r.get("tags", []),
-                            *r.get("names", [])]).lower()
-            s = sum(1 for t in toks if t in hay)
-            if s:
-                scored.append((-s, r["id"], r))
-        scored.sort(key=lambda x: (x[0], x[1]))
+        try:
+            lim = max(1, min(int(limit), 50))
+        except (TypeError, ValueError):
+            lim = 10
+        hits = cli._search_rows(self._rows(), query, lim)
         return [{k: r.get(k) for k in ("id", "kind", "title", "url", "names", "tags", "trust")}
-                for _, _, r in scored[:limit]]
+                for r in hits]
 
     def show(self, entry_id: str) -> dict:
         for r in self._rows():
             if r["id"] == entry_id:
                 return r
         return {"id": entry_id, "found": False}
+
+    def neighbours(self, entry_id: str) -> dict:
+        if self._idx is not None:
+            if entry_id not in self._idx.records:
+                return {"id": entry_id, "found": False}
+            edges = [{"direction": d, "rel": rel, "id": other}
+                     for d, rel, other in self._idx.neighbours(entry_id)]
+            return {"id": entry_id, "found": True, "neighbours": edges}
+        edges = cli._neighbours_from_rows(self._rows(), entry_id)
+        if edges is None:
+            return {"id": entry_id, "found": False}
+        return {"id": entry_id, "found": True, "neighbours": edges}
 
 
 def _build_mcp_server(name: str, instructions: str):
@@ -101,13 +113,18 @@ def build_server(root: Optional[Path] = None, web: bool = False):
     @server.tool()
     def index_search(query: str, limit: int = 10) -> list:
         """Search reviewed entries (sites, digital gardens, rooms, spaces) by words.
-        Each result carries its trust tier."""
+        Each result carries its trust tier (ties prefer higher tiers)."""
         return tools.search(query, limit)
 
     @server.tool()
     def index_show(entry_id: str) -> dict:
-        """One entry by id, with its links (edges) and how it was validated."""
+        """One entry by id, with its links (edges), listing/download metadata, and provenance."""
         return tools.show(entry_id)
+
+    @server.tool()
+    def index_neighbours(entry_id: str) -> dict:
+        """Walk inbound and outbound edges touching an entry id."""
+        return tools.neighbours(entry_id)
 
     return server
 
